@@ -1,0 +1,11 @@
+﻿service,metric,raw_points,expected_points,coverage_ratio,fill_method,min,max,mean,note
+cartservice,cpu_rate_1m,1,61,0.01639344262295082,sparse_cpu_interpolated_and_median_filled,0.006699419149334724,0.006699419149334724,0.006699419149334727,real Prometheus metric expanded only by timestamp alignment/interpolation
+cartservice,memory_bytes,61,61,1.0,observed_10s_with_ffill_bfill_if_needed,72953856.0,73617408.0,73176852.98360656,real Prometheus metric expanded only by timestamp alignment/interpolation
+checkoutservice,cpu_rate_1m,2,61,0.03278688524590164,sparse_cpu_interpolated_and_median_filled,0.0006242654260527582,0.0006769331854953961,0.0006445554645265615,real Prometheus metric expanded only by timestamp alignment/interpolation
+checkoutservice,memory_bytes,61,61,1.0,observed_10s_with_ffill_bfill_if_needed,31272960.0,31272960.0,31272960.0,real Prometheus metric expanded only by timestamp alignment/interpolation
+frontend,cpu_rate_1m,3,61,0.04918032786885246,sparse_cpu_interpolated_and_median_filled,0.1579031648141942,0.1837276125602262,0.17470487057207057,real Prometheus metric expanded only by timestamp alignment/interpolation
+frontend,memory_bytes,61,61,1.0,observed_10s_with_ffill_bfill_if_needed,48889856.0,50593792.0,49816022.03278688,real Prometheus metric expanded only by timestamp alignment/interpolation
+productcatalogservice,cpu_rate_1m,1,61,0.01639344262295082,sparse_cpu_interpolated_and_median_filled,0.056013135543001184,0.056013135543001184,0.0560131355430012,real Prometheus metric expanded only by timestamp alignment/interpolation
+productcatalogservice,memory_bytes,61,61,1.0,observed_10s_with_ffill_bfill_if_needed,34615296.0,35319808.0,34926323.40983607,real Prometheus metric expanded only by timestamp alignment/interpolation
+recommendationservice,cpu_rate_1m,1,61,0.01639344262295082,sparse_cpu_interpolated_and_median_filled,0.01758589641875316,0.01758589641875316,0.017585896418753164,real Prometheus metric expanded only by timestamp alignment/interpolation
+recommendationservice,memory_bytes,61,61,1.0,observed_10s_with_ffill_bfill_if_needed,33484800.0,35115008.0,34718703.21311475,real Prometheus metric expanded only by timestamp alignment/interpolation

@@ -1,0 +1,576 @@
+// Copyright 2020 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package hipstershop;
+
+option go_package = "github.com/GoogleCloudPlatform/microservices-demo/hipstershop";
+
+// -----------------Cart service-----------------
+
+service CartService {
+    rpc AddItem(AddItemRequest) returns (Empty) {}
+    rpc GetCart(GetCartRequest) returns (Cart) {}
+    rpc EmptyCart(EmptyCartRequest) returns (Empty) {}
+}
+
+message CartItem {
+    string product_id = 1;
+    int32  quantity = 2;
+}
+
+message AddItemRequest {
+    string user_id = 1;
+    CartItem item = 2;
+}
+
+message EmptyCartRequest {
+    string user_id = 1;
+}
+
+message GetCartRequest {
+    string user_id = 1;
+}
+
+message Cart {
+    string user_id = 1;
+    repeated CartItem items = 2;
+}
+
+message Empty {}
+
+// ---------------Recommendation service----------
+
+service RecommendationService {
+  rpc ListRecommendations(ListRecommendationsRequest) returns (ListRecommendationsResponse){}
+}
+
+message ListRecommendationsRequest {
+    string user_id = 1;
+    repeated string product_ids = 2;
+}
+
+message ListRecommendationsResponse {
+    repeated string product_ids = 1;
+}
+
+// ---------------Product Catalog----------------
+
+service ProductCatalogService {
+    rpc ListProducts(Empty) returns (ListProductsResponse) {}
+    rpc GetProduct(GetProductRequest) returns (Product) {}
+    rpc SearchProducts(SearchProductsRequest) returns (SearchProductsResponse) {}
+}
+
+message Product {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    string picture = 4;
+    Money price_usd = 5;
+
+    // Categories such as "clothing" or "kitchen" that can be used to look up
+    // other related products.
+    repeated string categories = 6;
+}
+
+message ListProductsResponse {
+    repeated Product products = 1;
+}
+
+message GetProductRequest {
+    string id = 1;
+}
+
+message SearchProductsRequest {
+    string query = 1;
+}
+
+message SearchProductsResponse {
+    repeated Product results = 1;
+}
+
+// ---------------Shipping Service----------
+
+service ShippingService {
+    rpc GetQuote(GetQuoteRequest) returns (GetQuoteResponse) {}
+    rpc ShipOrder(ShipOrderRequest) returns (ShipOrderResponse) {}
+}
+
+message GetQuoteRequest {
+    Address address = 1;
+    repeated CartItem items = 2;
+}
+
+message GetQuoteResponse {
+    Money cost_usd = 1;
+}
+
+message ShipOrderRequest {
+    Address address = 1;
+    repeated CartItem items = 2;
+}
+
+message ShipOrderResponse {
+    string tracking_id = 1;
+}
+
+message Address {
+    string street_address = 1;
+    string city = 2;
+    string state = 3;
+    string country = 4;
+    int32 zip_code = 5;
+}
+
+// -----------------Currency service-----------------
+
+service CurrencyService {
+    rpc GetSupportedCurrencies(Empty) returns (GetSupportedCurrenciesResponse) {}
+    rpc Convert(CurrencyConversionRequest) returns (Money) {}
+}
+
+// Represents an amount of money with its currency type.
+message Money {
+    // The 3-letter currency code defined in ISO 4217.
+    string currency_code = 1;
+
+    // The whole units of the amount.
+    // For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+    int64 units = 2;
+
+    // Number of nano (10^-9) units of the amount.
+    // The value must be between -999,999,999 and +999,999,999 inclusive.
+    // If `units` is positive, `nanos` must be positive or zero.
+    // If `units` is zero, `nanos` can be positive, zero, or negative.
+    // If `units` is negative, `nanos` must be negative or zero.
+    // For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000.
+    int32 nanos = 3;
+}
+
+message GetSupportedCurrenciesResponse {
+    // The 3-letter currency code defined in ISO 4217.
+    repeated string currency_codes = 1;
+}
+
+message CurrencyConversionRequest {
+    Money from = 1;
+
+    // The 3-letter currency code defined in ISO 4217.
+    string to_code = 2;
+}
+
+// -------------Payment service-----------------
+
+service PaymentService {
+    rpc Charge(ChargeRequest) returns (ChargeResponse) {}
+}
+
+message CreditCardInfo {
+    string credit_card_number = 1;
+    int32 credit_card_cvv = 2;
+    int32 credit_card_expiration_year = 3;
+    int32 credit_card_expiration_month = 4;
+}
+
+message ChargeRequest {
+    Money amount = 1;
+    CreditCardInfo credit_card = 2;
+}
+
+message ChargeResponse {
+    string transaction_id = 1;
+}
+
+// -------------Email service-----------------
+
+service EmailService {
+    rpc SendOrderConfirmation(SendOrderConfirmationRequest) returns (Empty) {}
+}
+
+message OrderItem {
+    CartItem item = 1;
+    Money cost = 2;
+}
+
+message OrderResult {
+    string   order_id = 1;
+    string   shipping_tracking_id = 2;
+    Money shipping_cost = 3;
+    Address  shipping_address = 4;
+    repeated OrderItem items = 5;
+}
+
+message SendOrderConfirmationRequest {
+    string email = 1;
+    OrderResult order = 2;
+}
+
+
+// -------------Checkout service-----------------
+
+service CheckoutService {
+    rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse) {}
+}
+
+message PlaceOrderRequest {
+    string user_id = 1;
+    string user_currency = 2;
+
+    Address address = 3;
+    string email = 5;
+    CreditCardInfo credit_card = 6;
+}
+
+message PlaceOrderResponse {
+    OrderResult order = 1;
+}
+
+// ------------Ad service------------------
+
+service AdService {
+    rpc GetAds(AdRequest) returns (AdResponse) {}
+}
+
+message AdRequest {
+    // List of important key words from the current page describing the context.
+    repeated string context_keys = 1;
+}
+
+message AdResponse {
+    repeated Ad ads = 1;
+}
+
+message Ad {
+    // url to redirect to when an ad is clicked.
+    string redirect_url = 1;
+
+    // short advertisement text to display.
+    string text = 2;
+}
+
+// ---------------User Service------------------
+
+service UserService {
+    rpc Register(RegisterRequest) returns (RegisterResponse) {}
+    rpc Login(LoginRequest) returns (LoginResponse) {}
+    rpc GetProfile(GetProfileRequest) returns (UserProfile) {}
+    rpc UpdateProfile(UpdateProfileRequest) returns (UserProfile) {}
+}
+
+message RegisterRequest {
+    string username = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message RegisterResponse {
+    string user_id = 1;
+    string token = 2;
+}
+
+message LoginRequest {
+    string email = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    string user_id = 1;
+    string token = 2;
+    bool success = 3;
+    string message = 4;
+}
+
+message GetProfileRequest {
+    string user_id = 1;
+}
+
+message UserProfile {
+    string user_id = 1;
+    string username = 2;
+    string email = 3;
+    int64 created_at = 4;
+    int32 order_count = 5;
+}
+
+message UpdateProfileRequest {
+    string user_id = 1;
+    string username = 2;
+    string password = 3;
+    string email = 4;
+}
+
+// ---------------Order History Service------------------
+
+service OrderHistoryService {
+    rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse) {}
+    rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {}
+    rpc GetOrder(GetOrderRequest) returns (OrderResult) {}
+    rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse) {}
+}
+
+message CreateOrderRequest {
+    string user_id = 1;
+    OrderResult order = 2;
+}
+
+message CreateOrderResponse {
+    string order_id = 1;
+}
+
+message ListOrdersRequest {
+    string user_id = 1;
+    int32 page = 2;
+    int32 page_size = 3;
+}
+
+message OrderWithStatus {
+    OrderResult order = 1;
+    string status = 2;       // PLACED, SHIPPED, DELIVERED, CANCELLED
+    int64 created_at = 3;
+    int64 updated_at = 4;
+}
+
+message ListOrdersResponse {
+    repeated OrderWithStatus orders = 1;
+    int32 total = 2;
+}
+
+message GetOrderRequest {
+    string order_id = 1;
+}
+
+message CancelOrderRequest {
+    string order_id = 1;
+    string user_id = 2;
+}
+
+message CancelOrderResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// ---------------Inventory Service------------------
+
+service InventoryService {
+    rpc GetStock(GetStockRequest) returns (GetStockResponse) {}
+    rpc ReserveStock(ReserveStockRequest) returns (ReserveStockResponse) {}
+    rpc ReleaseStock(ReleaseStockRequest) returns (ReleaseStockResponse) {}
+    rpc ListStock(ListStockRequest) returns (ListStockResponse) {}
+}
+
+message GetStockRequest {
+    string product_id = 1;
+}
+
+message GetStockResponse {
+    string product_id = 1;
+    int32 available = 2;
+    int32 reserved = 3;
+}
+
+message ReserveStockRequest {
+    string product_id = 1;
+    int32 quantity = 2;
+}
+
+message ReserveStockResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message ReleaseStockRequest {
+    string product_id = 1;
+    int32 quantity = 2;
+}
+
+message ReleaseStockResponse {
+    bool success = 1;
+}
+
+message ListStockRequest {
+    repeated string product_ids = 1;
+}
+
+message ListStockResponse {
+    repeated StockItem items = 1;
+}
+
+message StockItem {
+    string product_id = 1;
+    int32 available = 2;
+    int32 reserved = 3;
+}
+
+// ---------------Notification Service------------------
+
+service NotificationService {
+    rpc SendNotification(SendNotificationRequest) returns (SendNotificationResponse) {}
+    rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse) {}
+    rpc MarkAsRead(MarkAsReadRequest) returns (Empty) {}
+}
+
+message SendNotificationRequest {
+    string user_id = 1;
+    string type = 2;        // ORDER_PLACED, ORDER_SHIPPED, ORDER_DELIVERED, ORDER_CANCELLED, PROMOTION
+    string title = 3;
+    string message = 4;
+    string order_id = 5;    // optional, for order-related notifications
+}
+
+message SendNotificationResponse {
+    string notification_id = 1;
+    bool success = 2;
+}
+
+message ListNotificationsRequest {
+    string user_id = 1;
+    int32 page = 2;
+    int32 page_size = 3;
+}
+
+message NotificationItem {
+    string id = 1;
+    string type = 2;
+    string title = 3;
+    string message = 4;
+    string order_id = 5;
+    bool read = 6;
+    int64 created_at = 7;
+}
+
+message ListNotificationsResponse {
+    repeated NotificationItem notifications = 1;
+    int32 total = 2;
+}
+
+message MarkAsReadRequest {
+    string notification_id = 1;
+}
+
+// ---------------Review Service------------------
+
+service ReviewService {
+    rpc CreateReview(CreateReviewRequest) returns (Review) {}
+    rpc ListReviews(ListReviewsRequest) returns (ListReviewsResponse) {}
+    rpc GetAverageRating(GetRatingRequest) returns (RatingResponse) {}
+    rpc DeleteReview(DeleteReviewRequest) returns (Empty) {}
+}
+
+message CreateReviewRequest {
+    string user_id = 1;
+    string product_id = 2;
+    int32 rating = 3;          // 1-5
+    string content = 4;
+}
+
+message Review {
+    string id = 1;
+    string user_id = 2;
+    string product_id = 3;
+    int32 rating = 4;
+    string content = 5;
+    int64 created_at = 6;
+}
+
+message ListReviewsRequest {
+    string product_id = 1;
+    int32 page = 2;
+    int32 page_size = 3;
+}
+
+message ListReviewsResponse {
+    repeated Review reviews = 1;
+    int32 total = 2;
+}
+
+message GetRatingRequest {
+    string product_id = 1;
+}
+
+message RatingResponse {
+    string product_id = 1;
+    double average_rating = 2;
+    int32 review_count = 3;
+}
+
+message DeleteReviewRequest {
+    string review_id = 1;
+    string user_id = 2;
+}
+
+// ---------------Coupon Service------------------
+
+service CouponService {
+    rpc ValidateCoupon(ValidateCouponRequest) returns (ValidateCouponResponse) {}
+    rpc ApplyCoupon(ApplyCouponRequest) returns (ApplyCouponResponse) {}
+    rpc CreateCoupon(CreateCouponRequest) returns (CouponInfo) {}
+    rpc ListCoupons(ListCouponsRequest) returns (ListCouponsResponse) {}
+}
+
+message ValidateCouponRequest {
+    string code = 1;
+    string user_id = 2;
+    Money order_total = 3;
+}
+
+message ValidateCouponResponse {
+    bool valid = 1;
+    string message = 2;
+    CouponInfo coupon = 3;
+    Money discount_amount = 4;
+}
+
+message ApplyCouponRequest {
+    string code = 1;
+    string user_id = 2;
+}
+
+message ApplyCouponResponse {
+    bool success = 1;
+    string message = 2;
+    Money discount_amount = 3;
+    string coupon_type = 4;  // PERCENTAGE, FIXED, FREE_SHIPPING
+}
+
+message CreateCouponRequest {
+    string code = 1;
+    string type = 2;          // PERCENTAGE, FIXED, FREE_SHIPPING
+    double value = 3;         // e.g. 20 for 20% or 10 for $10
+    int32 max_uses = 4;       // 0 = unlimited
+    int64 expires_at = 5;     // unix timestamp
+    double min_order = 6;     // minimum order amount
+}
+
+message CouponInfo {
+    string code = 1;
+    string type = 2;
+    double value = 3;
+    int32 used_count = 4;
+    int32 max_uses = 5;
+    int64 expires_at = 6;
+    double min_order = 7;
+    bool active = 8;
+}
+
+message ListCouponsRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+}
+
+message ListCouponsResponse {
+    repeated CouponInfo coupons = 1;
+    int32 total = 2;
+}

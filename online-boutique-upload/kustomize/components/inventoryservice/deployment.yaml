@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventoryservice
+  labels:
+    app: inventoryservice
+spec:
+  selector:
+    matchLabels:
+      app: inventoryservice
+  template:
+    metadata:
+      labels:
+        app: inventoryservice
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: server
+        image: online-boutique/inventoryservice:arm64
+        ports:
+        - name: grpc
+          containerPort: 50054
+        env:
+        - name: PORT
+          value: "50054"
+        - name: DB_PATH
+          value: "/data/inventory.db"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventoryservice
+  labels:
+    app: inventoryservice
+spec:
+  type: ClusterIP
+  selector:
+    app: inventoryservice
+  ports:
+  - name: grpc
+    port: 50054
+    targetPort: 50054

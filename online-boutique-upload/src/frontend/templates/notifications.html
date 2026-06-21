@@ -1,0 +1,33 @@
+{{ define "notifications" }}
+{{ template "header" . }}
+<main role="main">
+<div class="py-5"><div class="container bg-light py-3 px-lg-5 py-lg-5">
+<h2>🔔 {{ T $.lang "notifications" }}</h2><hr/>
+{{ if .notifications }}
+<div class="list-group">
+{{ range .notifications }}
+<div class="list-group-item {{ if not .Read }}list-group-item-info{{ end }}" style="margin-bottom: 4px;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <strong>{{ .Title }}</strong>
+    <small style="color: #999;">{{ .CreatedAt }}</small>
+  </div>
+  <p style="margin: 4px 0;">{{ .Message }}</p>
+  <small>
+    {{ if eq .Type "ORDER_PLACED" }}📦 Order Placed
+    {{ else if eq .Type "ORDER_SHIPPED" }}🚚 Shipped
+    {{ else if eq .Type "ORDER_DELIVERED" }}✅ Delivered
+    {{ else if eq .Type "ORDER_CANCELLED" }}❌ Cancelled
+    {{ else }}📢 {{ .Type }}
+    {{ end }}
+    {{ if .OrderId }} | Order: {{ .OrderId }}{{ end }}
+  </small>
+</div>
+{{ end }}
+</div>
+{{ else }}
+<p class="text-muted text-center py-5">{{ T $.lang "no_notifications" }}</p>
+{{ end }}
+</div></div>
+</main>
+{{ template "footer" . }}
+{{ end }}

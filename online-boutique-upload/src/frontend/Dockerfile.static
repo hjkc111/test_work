@@ -1,0 +1,6 @@
+FROM busybox:latest
+COPY frontend /usr/local/bin/frontend
+COPY templates /templates
+COPY static /static
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/frontend"]

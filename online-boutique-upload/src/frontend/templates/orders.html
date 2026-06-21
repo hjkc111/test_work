@@ -1,0 +1,32 @@
+{{ define "orders" }}
+{{ template "header" . }}
+<main role="main">
+<div class="py-5"><div class="container bg-light py-3 px-lg-5 py-lg-5">
+<h2>{{ T $.lang "orders" }} ({{ .total }})</h2><hr/>
+{{ if .orders }}
+<div class="table-responsive">
+<table class="table table-striped"><thead><tr>
+<th>{{ T $.lang "order_id" }}</th>
+<th>{{ T $.lang "order_items" }}</th>
+<th>{{ T $.lang "order_status" }}</th>
+<th>{{ T $.lang "order_date" }}</th>
+<th>{{ T $.lang "order_action" }}</th>
+</tr></thead><tbody>
+{{ range .orders }}<tr>
+<td><a href="../orders/{{ .Order.OrderId }}">{{ .Order.OrderId }}</a></td>
+<td>{{ len .Order.Items }}</td>
+<td>{{ if eq .Status "PLACED" }}<span class="badge badge-info">{{ T $.lang "order_placed" }}</span>
+{{ else if eq .Status "SHIPPED" }}<span class="badge badge-primary">{{ T $.lang "order_shipped" }}</span>
+{{ else if eq .Status "DELIVERED" }}<span class="badge badge-success">{{ T $.lang "order_delivered" }}</span>
+{{ else if eq .Status "CANCELLED" }}<span class="badge badge-danger">{{ T $.lang "order_cancelled" }}</span>
+{{ else }}<span class="badge badge-secondary">{{ .Status }}</span>{{ end }}</td>
+<td>{{ .CreatedAt }}</td>
+<td><a href="../orders/{{ .Order.OrderId }}" class="btn btn-sm btn-outline-primary">{{ T $.lang "order_view" }}</a></td>
+</tr>{{ end }}
+</tbody></table></div>
+{{ else }}
+<div class="text-center py-5"><p class="text-muted">{{ T $.lang "no_orders" }}</p>
+<a href="{{ $.baseUrl }}/" class="btn btn-primary">{{ T $.lang "start_shopping" }}</a></div>
+{{ end }}
+</div></div></main>
+{{ template "footer" . }}{{ end }}

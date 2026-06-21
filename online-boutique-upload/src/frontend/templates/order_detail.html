@@ -1,0 +1,48 @@
+<!-- Order Detail page template for Online Boutique -->
+{{ define "order_detail" }}
+{{ template "header" . }}
+<main role="main">
+    <div class="py-5">
+        <div class="container bg-light py-3 px-lg-5 py-lg-5">
+            <h2>{{ T $.lang "order_id" }}: {{ .order_id }}</h2>
+            <hr/>
+            <div class="row">
+                <div class="col-md-8">
+                    <h4>{{ T $.lang "order_items" }}</h4>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{ range .order.Items }}
+                            <tr>
+                                <td>{{ .Item.ProductId }}</td>
+                                <td>{{ .Item.Quantity }}</td>
+                            </tr>
+                            {{ end }}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-4">
+                    <h4>{{ T $.lang "shipping" }}</h4>
+                    {{ if .order.ShippingAddress }}
+                    <p>
+                        {{ .order.ShippingAddress.StreetAddress }}<br/>
+                        {{ .order.ShippingAddress.City }}, {{ .order.ShippingAddress.State }} {{ .order.ShippingAddress.ZipCode }}<br/>
+                        {{ .order.ShippingAddress.Country }}
+                    </p>
+                    {{ end }}
+                    {{ if .order.ShippingTrackingId }}
+                    <p><strong>{{ T $.lang "tracking_number" }}:</strong> {{ .order.ShippingTrackingId }}</p>
+                    {{ end }}
+                </div>
+            </div>
+            <a href="{{ $.baseUrl }}/orders" class="btn btn-link">← {{ T $.lang "orders" }}</a>
+        </div>
+    </div>
+</main>
+{{ template "footer" . }}
+{{ end }}

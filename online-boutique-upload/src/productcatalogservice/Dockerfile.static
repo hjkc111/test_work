@@ -1,0 +1,6 @@
+FROM busybox:latest
+COPY productcatalogservice /usr/local/bin/productcatalogservice
+COPY products.json /src/products.json
+EXPOSE 3550
+WORKDIR /src
+ENTRYPOINT ["/usr/local/bin/productcatalogservice"]

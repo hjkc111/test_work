@@ -1,0 +1,2 @@
+﻿Fault ID,Fault Type,ChaosMesh Kind,ChaosMesh Action,Target Namespace,Target Object,Start Time,End Time,Start Timestamp,End Timestamp,Dataset Start Time,Dataset End Time,Dataset Rows,Label 1 Rows,Label 0 Rows,Source,Remark
+N003,CPU Burn,StressChaos,cpu,online-boutique,recommendationservice,2026-06-10T10:22:00Z,2026-06-10T10:32:00Z,1781086920,1781087520,2026-06-10T10:12:00Z,2026-06-10T11:12:00Z,361,61,300,derived_from_N003_cpu_burn_augmented_60min_labels_10s,N003 CPU Burn fault window derived from the label file aligned to the 60min dataset.

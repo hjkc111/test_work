@@ -1,0 +1,1397 @@
+%!TEX program = xelatex
+\documentclass[a4paper,12pt]{report}
+\usepackage{indentfirst}
+\usepackage{ctex}
+\usepackage{times}
+\usepackage{graphicx,float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{fontspec,xunicode,xltxtra}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[titletoc]{appendix}
+\usepackage[top=30mm,bottom=30mm,left=20mm,right=20mm]{geometry}
+\usepackage{cite}
+\usepackage{listings}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption}
+
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.1pt
+
+%---------------------------------------------------------------------
+%    代码高亮设置
+%---------------------------------------------------------------------
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\zihao{-5},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    commentstyle=\color{gray}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    escapeinside={\%*}{*)},
+    morekeywords={pytest, mocker, fixture},
+}
+
+%---------------------------------------------------------------------
+%    页眉页脚设置
+%---------------------------------------------------------------------
+\fancypagestyle{plain}{
+    \pagestyle{fancy}
+}
+
+\pagestyle{fancy}
+\lhead{\kaishu~``软件测试与维护''大作业实验报告~}
+\rhead{\kaishu~~Online Boutique微服务系统}
+\cfoot{\thepage}
+
+%---------------------------------------------------------------------
+%    章节标题设置
+%---------------------------------------------------------------------
+\titleformat{\chapter}{\centering\zihao{-1}\heiti}{第\chinese{chapter}章}{1em}{}
+\titlespacing{\chapter}{0pt}{*0}{*6}
+
+%---------------------------------------------------------------------
+%    摘要标题设置
+%---------------------------------------------------------------------
+\renewcommand{\abstractname}{\zihao{-3} 摘\quad 要}
+
+%---------------------------------------------------------------------
+%    参考文献设置
+%---------------------------------------------------------------------
+\renewcommand{\bibname}{\zihao{2}{\hspace{\fill}参\hspace{0.5em}考\hspace{0.5em}文\hspace{0.5em}献\hspace{\fill}}}
+
+%---------------------------------------------------------------------
+%    引用文献设置为上标
+%---------------------------------------------------------------------
+\makeatletter
+\def\@cite#1#2{\textsuperscript{[{#1\if@tempswa , #2\fi}]}}
+\makeatother
+
+%---------------------------------------------------------------------
+%    目录页设置
+%---------------------------------------------------------------------
+\titlecontents{chapter}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{section}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+{\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+
+\begin{document}
+%---------------------------------------------------------------------
+%    封面设置
+%---------------------------------------------------------------------
+\begin{titlepage}
+    \begin{center}
+
+    \includegraphics[width=1.0\textwidth]{figure//nankai.jpg}\\
+    \vspace{50mm}
+    \textbf{\zihao{1}\heiti{ 软件测试与维护大作业实验报告}}\\[1cm]
+    \textbf{\zihao{2}\heiti{ (2025\textasciitilde2026学年第二学期)}}\\[1cm]
+    \vspace{\fill}
+
+\setlength{\extrarowheight}{2mm}
+{\songti\zihao{3}
+\begin{tabular}{rl}
+
+    {\makebox[4\ccwd][s]{实验名称：}}& ~\kaishu Online Boutique微服务系统部署、测试与智能运维\\
+    {\makebox[4\ccwd][s]{学\qquad 院：}}& ~\kaishu 软件学院\\
+    {\makebox[4\ccwd][s]{组\qquad 号：}}& ~\kaishu 第24组\\
+    {\makebox[4\ccwd][s]{指导老师：}} & ~\kaishu 张圣林\\
+
+\end{tabular}
+ }\\[2cm]
+\vspace{\fill}
+\zihao{4}
+    \today
+    \end{center}
+\end{titlepage}
+
+%---------------------------------------------------------------------
+%  目录页
+%---------------------------------------------------------------------
+\tableofcontents
+
+%---------------------------------------------------------------------
+%  第一章：实验背景与系统概述
+%---------------------------------------------------------------------
+\chapter{实验背景与系统概述}
+\setcounter{page}{1}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{实验背景}
+随着云计算与微服务架构的广泛采用，现代软件系统的复杂性日益增加。微服务架构将单体应用拆分为多个独立部署的小型服务，每个服务围绕特定业务能力构建，通过轻量级通信机制进行交互。这种架构虽然带来了灵活性、可扩展性和独立部署等优势，但也引入了新的挑战：服务间依赖关系复杂、故障传播难以预测、系统可观测性要求更高等。
+
+本次大作业围绕微服务系统的部署、测试和维护展开，分为四个主要阶段：微服务系统部署与论文选择、Prometheus与Grafana数据采集与监控、Selenium与JMeter自动化测试、以及基于采集数据的论文算法复现。此外，本组还额外完成了微服务开发扩展以及智能运维Agent封装两项加分项内容。
+
+本组选择了Google Cloud Platform开源的Online Boutique微服务系统作为实验平台，该系统是一个典型的电商微服务应用，由11个核心微服务组成，采用多种编程语言（Go、Java、C\#、Python、Node.js）实现，通过gRPC进行服务间通信，是进行微服务运维研究的理想实验对象。
+
+\section{系统选择与概述}
+Online Boutique是一个基于云原生的微服务电商演示应用，原始系统包含11个微服务：frontend（前端）、cartservice（购物车）、productcatalogservice（商品目录）、currencyservice（货币服务）、paymentservice（支付）、shippingservice（物流）、emailservice（邮件）、checkoutservice（结账）、recommendationservice（推荐）、adservice（广告）和loadgenerator（负载生成器）。系统架构如图43所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/53.png}
+  \caption{Online Boutique微服务系统架构图}
+\end{figure}
+
+本组在原始系统基础上进行了大规模扩展开发，新增了userservice（用户服务）、orderhistoryservice（订单历史服务）、inventoryservice（库存服务）、reviewservice（评论评分服务）、notificationservice（通知服务）、couponservice（优惠券服务）和emailservice-go（Go重写邮件服务）共7个微服务，使系统总服务数达到18个，并实现了完整的中文本地化支持。
+
+\section{整体技术架构}
+本项目的技术架构如图43所示，实验平台的整体技术栈包括：
+\begin{itemize}
+    \item \textbf{容器编排}：Minikube单节点Kubernetes集群（ARM64架构）；
+    \item \textbf{容器运行时}：Docker，使用多阶段构建优化镜像大小；
+    \item \textbf{服务间通信}：gRPC + Protobuf；
+    \item \textbf{监控系统}：Prometheus指标采集；
+    \item \textbf{故障注入}：ChaosMesh混沌工程工具；
+    \item \textbf{自动化测试}：Selenium（功能测试）+ JMeter（性能测试）；
+    \item \textbf{异常检测算法}：OmniAnomaly（基于随机循环神经网络）和GDN（基于图神经网络）；
+    \item \textbf{智能运维}：自研AIOps Agent（支持离线CSV与Prometheus实时双数据源）。
+\end{itemize}
+
+\section{实验目的}
+1. 掌握微服务系统的容器化部署与Kubernetes集群管理技术；
+2. 学习使用Prometheus进行微服务监控指标采集，结合ChaosMesh进行故障注入实验；
+3. 掌握使用Selenium和JMeter进行自动化功能测试与性能测试的方法；
+4. 复现异常检测领域经典论文算法，理解其原理并验证在实际微服务环境中的效果；
+5. 实践微服务开发，掌握gRPC服务设计与实现全流程；
+6. 探索智能运维（AIOps）技术，封装自动化运维Agent。
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  第二章：微服务系统部署
+%---------------------------------------------------------------------
+\chapter{微服务系统部署与集群搭建}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{集群环境搭建}
+本次实验的微服务系统部署在一台ARM64架构的Linux服务器上。由于服务器处于隔离网络环境且为ARM64架构，在部署过程中面临镜像架构不兼容、网络超时等挑战。具体搭建步骤如下：
+
+\subsection{Minikube集群安装}
+利用国内高校开源镜像站直连下载并安装了适配ARM64的工具包，成功在隔离网络环境下启动了本地Kubernetes集群。由于无法连接外网，正常拉取部署方式不可行，需要通过脚本清洗Dockerfile，将基础镜像与包管理器重定向至国内高速源并移除平台限制。
+
+\subsection{Docker环境准备}
+安装并配置Docker，确保能够通过Docker拉取并运行镜像。熟悉容器的基本操作（如构建、运行、停止等），为后续容器化部署奠定基础。
+
+\section{微服务本地化部署}
+在专属命名空间下完成了Online Boutique微服务系统的隔离部署。针对官方源码锁死AMD64架构签名且国内拉取极慢的问题，利用脚本清洗了Dockerfile，将基础镜像与包管理器重定向至国内高速源并移除了平台限制。
+
+\subsection{容器化构建}
+使用Docker多阶段构建技术，为每个微服务创建轻量化的容器镜像。基础镜像采用busybox以减小镜像体积，每个服务独立SQLite文件通过emptyDir挂载实现持久化。
+
+\subsection{部署验证}
+完成部署后，通过以下方式验证系统运行状态：
+\begin{itemize}
+    \item 使用 \texttt{kubectl get pods -n online-boutique} 检查所有Pod运行状态；
+    \item 通过 \texttt{kubectl logs} 查看各服务日志确认无错误输出；
+    \item 访问前端页面验证业务流程完整性。
+\end{itemize}
+
+核心微服务全部处于健康的Running状态，后端通过nohup实现了端口在8081上的永久安全托管，可以让组员直接顺畅访问。系统前端页面如图54和图55所示。
+
+\section{系统访问与验证}
+部署完成后，通过浏览器访问Online Boutique前端验证系统功能。Online Boutique前端提供了完整的电商浏览和购物体验，包括商品浏览、购物车管理、下单结账等功能。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/54.png}
+  \caption{Online Boutique前端首页}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/55.png}
+  \caption{Online Boutique商品浏览页面}
+\end{figure}
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  第三章：监控系统搭建与故障注入
+%---------------------------------------------------------------------
+\chapter{监控系统搭建与故障注入}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{Prometheus监控系统部署}
+在Minikube集群中安装并配置Prometheus监控工具，用于采集和监控微服务系统的性能数据。通过Helm安装kube-prometheus-stack，确保Prometheus能够正确地抓取各微服务的性能指标。
+
+\subsection{Prometheus安装与配置}
+使用Helm在monitoring命名空间下安装Prometheus：
+\begin{lstlisting}
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring
+\end{lstlisting}
+
+由于服务器为ARM64架构，需要确认所有Prometheus相关Pod正常运行：
+\begin{lstlisting}
+kubectl get pods -n prom-test
+\end{lstlisting}
+
+通过端口转发暴露Prometheus Web界面：
+\begin{lstlisting}
+kubectl port-forward -n prom-test svc/prom-prometheus-server 9090:80 --address 0.0.0.0
+\end{lstlisting}
+
+\subsection{Prometheus数据采集配置}
+配置Prometheus监控系统与微服务之间的连接，设置适当的抓取间隔（每10秒）和目标服务。确保Prometheus能够实时采集微服务系统的关键性能数据，包括：
+\begin{itemize}
+    \item CPU使用率：\texttt{rate(container\_cpu\_usage\_seconds\_total[1m])}
+    \item 内存使用量：\texttt{container\_memory\_working\_set\_bytes}
+    \item 请求数量：\texttt{rate(http\_requests\_total[5m])}
+    \item 响应时间P95：\texttt{histogram\_quantile(0.95, rate(http\_request\_duration\_seconds\_bucket[5m]))}
+    \item Pod重启次数：\texttt{kube\_pod\_container\_status\_restarts\_total}
+    \item 网络接收速率：\texttt{rate(container\_network\_receive\_bytes\_total[1m])}
+    \item 服务存活状态：\texttt{up}
+\end{itemize}
+
+\section{Grafana可视化配置}
+尝试通过Helm安装Grafana与Prometheus配合使用，但在ARM64隔离网络环境下Grafana镜像拉取失败，因此主要使用Prometheus自带的查询界面进行数据可视化和分析。虽然缺少Grafana仪表盘，但Prometheus的Graph界面和查询功能足以满足实验数据采集和故障观察的需求。
+
+\section{ChaosMesh故障注入}
+ChaosMesh是一个云原生的混沌工程平台，用于在Kubernetes环境中进行故障注入实验。
+
+\subsection{ChaosMesh部署}
+通过Helm在chaos-mesh命名空间下安装ChaosMesh：
+\begin{lstlisting}
+helm install chaos-mesh chaos-mesh/chaos-mesh -n chaos-mesh --set dashboard.create=true
+kubectl get pods -n chaos-mesh
+\end{lstlisting}
+
+\subsection{故障注入实验设计}
+实验选取同一个微服务（recommendationservice）作为故障注入目标，依次完成三类典型故障注入：Pod销毁（Pod Kill）、网络延迟（Network Delay）和CPU满载（CPU Burn）。整套流程分为基线测试、故障注入、现象观测、数据整理四个步骤。
+
+\textbf{Pod Kill故障注入配置示例：}
+\begin{lstlisting}[]
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: kill-recommendationservice
+  namespace: chaos-mesh
+spec:
+  action: pod-kill
+  mode: one
+  duration: 60s
+  selector:
+    namespaces:
+      - online-boutique
+    labelSelectors:
+      app: recommendationservice
+\end{lstlisting}
+
+\subsection{实验流程}
+实验流程分为以下四个步骤：
+\begin{enumerate}
+    \item \textbf{基线测试}：先采集系统正常运行的监控数据作为参照，运行JMeter/Selenium模拟正常背景流量；
+    \item \textbf{故障注入}：分别注入Pod Kill、Network Delay、CPU Burn三种不同类型的故障；
+    \item \textbf{现象观测}：实时观察Pod状态、Prometheus监控指标变化与前端页面访问情况；
+    \item \textbf{数据整理}：将Prometheus导出的原始JSON数据转换为标准CSV格式，制作数据宽表与故障标签表。
+\end{enumerate}
+
+\section{实验数据集}
+实验共产生四组数据：N001（正常运行）、F001（Pod Kill）、N002（网络延迟）、N003（CPU满载），每组数据包含60分钟监控窗口，每10秒一个采样点，共361行数据。所有监控指标按统一时间戳对齐，无NaN值，列名包含微服务前缀。
+
+\subsection{数据集概览}
+\begin{table}[H]
+\centering
+\caption{实验数据集概览}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{编号} & \textbf{场景} & \textbf{数据类型} & \textbf{目标对象} & \textbf{行数} \\
+\hline
+N001 & 正常运行 & Normal & 无 & 361 \\
+F001 & Pod Kill & Fault Test & recommendationservice & 361 \\
+N002 & Network Delay & Fault Test & recommendationservice & 361 \\
+N003 & CPU Burn & Fault Test & recommendationservice & 361 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{故障Ground Truth记录}
+\begin{table}[H]
+\centering
+\caption{故障注入Ground Truth记录}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{故障类型} & \textbf{目标对象} & \textbf{开始时间(UTC)} & \textbf{结束时间(UTC)} \\
+\hline
+Pod Kill & recommendationservice & 2026-06-10T08:32:50Z & 2026-06-10T08:38:50Z \\
+Network Delay & recommendationservice & 2026-06-10T10:10:00Z & 2026-06-10T10:20:00Z \\
+CPU Burn & recommendationservice & 2026-06-10T10:22:00Z & 2026-06-10T10:32:00Z \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{特征指标选择}
+为保证模型训练的有效性，对涉及多类实验场景的监控数据进行了特征交集提取，最终确定了10个跨所有数据集共有的关键硬件指标作为模型特征，涵盖cartservice、checkoutservice、frontend、productcatalogservice、recommendationservice五个核心服务的CPU速率和内存字节数。
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  第四章：自动化测试
+%---------------------------------------------------------------------
+\chapter{自动化测试执行与数据验证}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{Selenium功能测试}
+使用Selenium编写自动化脚本，模拟用户在前端界面上的操作流程。测试路径覆盖了从首页浏览、进入商品详情、加入购物车到查看购物车的基本业务路径，确保测试行为能够覆盖系统的核心功能。
+
+\subsection{测试场景设计}
+Selenium自动化测试覆盖以下核心用户操作场景：
+\begin{itemize}
+    \item 首页浏览：验证页面加载、导航栏、商品列表展示；
+    \item 商品详情：点击商品进入详情页，验证商品信息完整性；
+    \item 加入购物车：选择商品并加入购物车，验证购物车状态更新；
+    \item 查看购物车：进入购物车页面，验证商品列表和总价计算；
+    \item 表单提交：测试登录、注册等表单的输入和提交功能。
+\end{itemize}
+
+\subsection{兼容性测试}
+在不同的浏览器中运行测试脚本，验证系统在不同环境下的兼容性。记录页面加载时间、交互响应时间等指标，模拟实际用户操作场景。
+
+\section{JMeter性能测试}
+在JMeter中创建测试计划，设置线程组模拟多个虚拟用户进行并发请求，针对Online Boutique中的不同微服务模块发送请求。
+
+\subsection{测试计划配置}
+\begin{itemize}
+    \item 线程组配置：设置不同的并发用户数（10、50、100），模拟不同负载场景；
+    \item HTTP请求配置：针对frontend、cartservice、checkoutservice等核心服务发送请求；
+    \item 持续时间：每组测试持续5-10分钟，采集足够的性能数据；
+    \item 监控指标：响应时间、吞吐量、错误率等关键性能指标。
+\end{itemize}
+
+\subsection{测试结果}
+保存了Summary Report、Aggregate Report等测试结果，为后续分析系统性能提供依据。在故障实验阶段，JMeter配合保持稳定的背景流量，确保故障注入时系统处于正常负载状态。
+
+\section{数据文件检查与验证}
+完成数据收集后，参与检查了四类数据文件（正常运行、Pod Kill、网络延迟、CPU满载），重点确认以下质量指标：
+\begin{itemize}
+    \item 时间长度：是否满足一小时长度要求；
+    \item 时间粒度：是否为10秒采样间隔；
+    \item 时间戳对齐：所有指标是否按Timestamp对齐；
+    \item 缺失值处理：确认无NaN值；
+    \item 标签一致性：标签文件与故障窗口是否一致。
+\end{itemize}
+
+协助补全了正常数据标签、故障Ground Truth和数据集README文档，使最终数据能够被后续算法验证阶段直接使用。四组数据均满足实验数据格式要求，为后续论文复现提供了规范的数据基础。
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  第五章：论文选择与算法复现
+%---------------------------------------------------------------------
+\chapter{论文选择与算法复现}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{论文选择与阅读}
+在与小组成员讨论后，围绕异常检测与故障诊断相关研究方向，最终确定选择以下两篇论文进行复现：
+
+\begin{enumerate}
+    \item \textbf{KDD(A)19-OmniAnomaly}：基于随机循环神经网络（Stochastic RNN）的多元时间序列异常检测算法，发表于ACM SIGKDD 2019应用数据科学 track。该算法结合GRU与变分自编码器（VAE），通过学习多变量序列的鲁棒表示来捕捉时态依赖性和内在随机性。
+    \item \textbf{AAAI21-GDN}：基于图神经网络（Graph Deviation Network）的异常检测算法，发表于AAAI 2021。该算法通过自发学习传感器（监控指标）之间的关系拓扑结构，在图结构之上实现精准的异常预测与定位。
+\end{enumerate}
+
+两篇论文均具有完整的算法描述和实验方法，能够在微服务系统上进行复现。经过阅读分析，抓住其算法核心、数据处理等关键要点，为后续复现工作打好基础。
+
+\section{实验平台与环境搭建}
+本次算法复现任务在Mac硬件平台上完成，利用PyTorch框架的MPS（Metal Performance Shaders）后端实现模型训练加速。采用独立的Python虚拟环境管理依赖，核心依赖包括PyTorch、PyTorch Geometric、scikit-learn、pandas等。
+
+\subsection{数据预处理与特征构建}
+实验数据集基于Online Boutique微服务系统在本地Minikube集群中部署运行并采集。采集周期内利用ChaosMesh注入了不同类型的故障（Pod Kill、网络延迟和CPU满载）。所有监控数据按照统一的10秒时间间隔进行对齐和聚合。
+
+为保证模型训练的有效性，对涉及多类实验场景的监控数据进行了特征交集提取，最终确定了10个跨所有数据集共有的关键硬件指标作为模型特征，涵盖cartservice、checkoutservice、frontend、productcatalogservice、recommendationservice五个核心服务的CPU速率和内存字节数。
+
+\textbf{归一化策略：}在数据标准化处理阶段，严格遵循无监督学习范式。仅使用系统正常运行期间产生的数据集（N001）来拟合缩放器（MinMaxScaler），并将其应用于所有的故障测试数据集，防止未来数据泄露到训练阶段。
+
+\section{OmniAnomaly算法原理与实现}
+
+\subsection{方法核心逻辑}
+OmniAnomaly是一种基于随机循环神经网络（Stochastic RNN）的多元时间序列异常检测算法。模型的核心结合了门控循环单元（GRU）与变分自编码器（VAE），将高维观测序列映射到低维潜空间，并在此潜空间中建立随机变量的时间关联。
+
+在训练阶段，模型仅基于正常历史数据学习系统常态下的重构模式。在检测阶段，如果新输入数据的重构概率极低（即重构误差极高），则判定为系统异常。
+
+\subsection{核心代码结构}
+\begin{lstlisting}
+import torch
+import torch.nn as nn
+
+class OmniAnomalyCore(nn.Module):
+    def __init__(self, input_dim=10, rnn_hidden_dim=500, z_dim=3):
+        super(OmniAnomalyCore, self).__init__()
+        # 编码器网络 (推断过程)
+        self.gru_q = nn.GRU(input_dim, rnn_hidden_dim, batch_first=True)
+        self.hidden2mu = nn.Linear(rnn_hidden_dim, z_dim)
+        self.hidden2logvar = nn.Linear(rnn_hidden_dim, z_dim)
+        
+        # 解码器网络 (生成过程)
+        self.gru_p = nn.GRU(z_dim, rnn_hidden_dim, batch_first=True)
+        self.hidden2out = nn.Linear(rnn_hidden_dim, input_dim)
+        
+    def reparameterize(self, mu, logvar):
+        """实现重参数化技巧"""
+        std = torch.exp(0.5 * logvar)
+        eps = torch.randn_like(std)
+        return mu + eps * std
+
+    def forward(self, x):
+        _, h_q = self.gru_q(x) 
+        h_q = h_q.squeeze(0)
+        mu = self.hidden2mu(h_q)
+        logvar = self.hidden2logvar(h_q)
+        z = self.reparameterize(mu, logvar)
+        seq_len = x.size(1)
+        z_seq = z.unsqueeze(1).repeat(1, seq_len, 1) 
+        out_p, _ = self.gru_p(z_seq)
+        x_recon = self.hidden2out(out_p)
+        return x_recon, mu, logvar
+\end{lstlisting}
+
+OmniAnomaly模型的训练收敛情况如图56所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/56.png}
+  \caption{OmniAnomaly模型训练收敛情况}
+\end{figure}
+
+\section{GDN算法原理与实现}
+
+\subsection{方法核心逻辑}
+GDN（Graph Deviation Network）致力于解决多元时间序列中的高维度关联挑战，其核心在于自发学习传感器（微服务监控指标）之间的关系拓扑结构，并在该图结构之上实现精准预测异常。
+
+GDN的工作流程包含四个关键组件：
+\begin{enumerate}
+    \item \textbf{传感器嵌入（Sensor Embedding）}：为系统中的每一个特征分配一个可更新的嵌入向量，以捕捉其独特运行模式。
+    \item \textbf{图结构学习（Graph Structure Learning）}：通过计算嵌入向量对的相似度并保留相似度最大的Top-K节点，动态构建代表传感器间潜在物理依赖的稀疏有向图。
+    \item \textbf{图注意力预测（Graph Attention-Based Forecasting）}：利用图注意力网络（GAT）机制，聚合学习到的邻居节点的特征信息，预测每一个指标在未来时间步的数值演变。
+    \item \textbf{图偏差评分（Graph Deviation Scoring）}：对预测值与实际观测值的偏差进行测量，结合中位数和四分位距进行稳健的归一化处理，产生对系统异常状态的总体量化评分。
+\end{enumerate}
+
+\subsection{核心代码结构}
+\begin{lstlisting}
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class GraphStructureLearning(nn.Module):
+    def __init__(self, num_nodes, embedding_dim, top_k=3):
+        super(GraphStructureLearning, self).__init__()
+        self.node_embedding = nn.Embedding(num_nodes, embedding_dim)
+        self.top_k = top_k
+        
+    def forward(self):
+        embeddings = self.node_embedding.weight
+        normalized_emb = F.normalize(embeddings, p=2, dim=1)
+        similarity_matrix = torch.matmul(normalized_emb, 
+                                         normalized_emb.transpose(0, 1))
+        similarity_matrix.fill_diagonal_(-float('inf'))
+        _, top_k_indices = torch.topk(similarity_matrix, self.top_k, dim=1)
+        adj_matrix = torch.zeros((embeddings.size(0), embeddings.size(0)))
+        adj_matrix.scatter_(1, top_k_indices, 1)
+        return adj_matrix, similarity_matrix
+
+class GDN(nn.Module):
+    def __init__(self, num_nodes=10, window_size=5, embedding_dim=64):
+        super(GDN, self).__init__()
+        self.gsl = GraphStructureLearning(num_nodes, embedding_dim, top_k=3)
+        self.feature_linear = nn.Linear(window_size, embedding_dim)
+        self.a = nn.Parameter(torch.empty(size=(4 * embedding_dim, 1)))
+        nn.init.xavier_uniform_(self.a.data, gain=1.414)
+        self.out_layer = nn.Sequential(
+            nn.Linear(num_nodes * embedding_dim, embedding_dim),
+            nn.ReLU(),
+            nn.Linear(embedding_dim, num_nodes)
+        )
+
+    def forward(self, x):
+        batch_size = x.size(0)
+        x = x.transpose(1, 2)
+        adj, _ = self.gsl()
+        v = self.gsl.node_embedding.weight
+        x_transformed = self.feature_linear(x) 
+        v_expanded = v.unsqueeze(0).expand(batch_size, -1, -1)
+        g = torch.cat([v_expanded, x_transformed], dim=-1)
+        g_repeat_i = g.unsqueeze(2).repeat(1, 1, v.size(0), 1)
+        g_repeat_j = g.unsqueeze(1).repeat(1, v.size(0), 1, 1)
+        e = F.leaky_relu(torch.matmul(
+            torch.cat([g_repeat_i, g_repeat_j], dim=-1), self.a).squeeze(-1))
+        attention = torch.where((adj + torch.eye(v.size(0)).to(e.device)) > 0, 
+                                e, -9e15 * torch.ones_like(e))
+        alpha = F.softmax(attention, dim=2)
+        z = F.relu(torch.matmul(alpha, x_transformed))
+        prediction = self.out_layer((v_expanded * z).view(batch_size, -1))
+        return prediction, alpha, adj
+\end{lstlisting}
+
+GDN模型的初始随机依赖图和自动学习后的依赖拓扑图分别如图59和图61所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=12cm]{figure/59.png}
+  \caption{GDN模型初始随机依赖关系}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=12cm]{figure/61.png}
+  \caption{GDN模型自动学习的微服务指标依赖拓扑图}
+\end{figure}
+
+\section{实验结果分析}
+在涵盖了Pod Kill（服务实例重启）、Network Delay（网络延迟）和CPU Burn（资源满载）三个经典异常场景的数据集上对两个模型进行了全面评测。
+
+\subsection{算法适应性对比}
+实验数据呈现出两类算法在应对微服务故障传播机制上的显著分化：
+
+\begin{itemize}
+    \item \textbf{瞬态突变捕获（OmniAnomaly优势）}：在应对导致组件短时间失效和瞬间恢复的Pod Kill故障（F001场景）时，OmniAnomaly凭借其强大的序列模式学习能力，取得了高达0.9412的F1分数。由于故障产生的观测值呈现瞬时大幅波动，OmniAnomaly难以对其在潜空间中进行高概率的重构，因而表现出极度灵敏的检测效果。
+    \item \textbf{空间关联传导捕获（GDN优势）}：针对表现为缓慢积压扩散的网络延迟（N002）以及级联反应强烈的CPU满载（N003）故障，基于网络拓扑学习的GDN展现了优异的性能（F1分数分别达到0.8155和0.9756）。通过捕捉不同微服务间正常通信图结构的被破坏，GDN成功定位了此类在微服务间存在高度依赖与传染特点的异常状态。
+\end{itemize}
+
+OmniAnomaly和GDN模型的异常检测性能评估分别如图57和图60所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/57.png}
+  \caption{OmniAnomaly模型异常检测性能评估}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/60.png}
+  \caption{GDN模型异常检测性能评估}
+\end{figure}
+
+\subsection{算法性能对比汇总}
+\begin{table}[H]
+\centering
+\caption{两种算法在三种故障场景下的F1分数对比}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{故障场景} & \textbf{OmniAnomaly F1} & \textbf{GDN F1} & \textbf{优势模型} \\
+\hline
+F001 Pod Kill & 0.9412 & — & OmniAnomaly \\
+N002 Network Delay & — & 0.8155 & GDN \\
+N003 CPU Burn & — & 0.9756 & GDN \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{根因分析可解释性验证}
+除了判断异常的发生，精准定位诱发异常的源头是实现智能运维的核心目标之一。两套方法都在本实验中验证了其根因回溯能力：
+
+\begin{itemize}
+    \item \textbf{OmniAnomaly多维指标解耦}：在F001（Pod Kill）故障窗口内，通过剥离解构OmniAnomaly的各维度指标重构误差进行分析。模型反馈表明\texttt{recommendationservice\_cpu\_rate\_1m}指标产生的重构误差呈现出绝对领先的量级，与我们通过ChaosMesh将故障精准注入在recommendationservice组件的地面真值（Ground Truth）相呼应，证实了算法基于特征维度解构的准确定位能力。
+    \item \textbf{GDN潜在依赖图抽取}：GDN的网络节点嵌入层经过无监督的损失迭代后，自动习得了一套非随机的邻接矩阵。可视化这一权重矩阵显示，模型能够在无需专家配置的条件下，通过底层监控序列数据的相关性，重建服务组件间诸如前端交互服务与后端检索及订单服务的调用路径轮廓。
+\end{itemize}
+
+OmniAnomaly模型的故障原因定位分析如图58所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/58.png}
+  \caption{OmniAnomaly模型故障原因定位——各维度重构误差解构}
+\end{figure}
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  第六章：微服务开发
+%---------------------------------------------------------------------
+\chapter{微服务开发扩展}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{开发概述}
+在原始Online Boutique系统（11个微服务，纯英文，gRPC通信）的基础上，本组完成了大规模扩展开发，新增7个微服务并增强了原有服务功能，最终系统达到18个微服务，实现了完整的中英双语支持。开发技术栈涵盖Go后端、gRPC通信、Protobuf接口定义、SQLite数据存储、bcrypt密码加密、SMTP/TLS邮件发送、Docker多阶段构建和Kubernetes部署。
+
+\section{用户服务（userservice）}
+用户服务是整个扩展系统的基石，提供了用户注册、登录和个人信息管理功能。采用Go语言编写gRPC服务，通过Protobuf定义Register、Login、GetProfile等接口。密码使用bcrypt进行哈希存储，登录时通过密文比对实现安全认证。登录成功后生成UUID作为token，通过Cookie写入浏览器。数据层采用SQLite存储用户表和token表，单文件零依赖。前端登录和注册页面通过gRPC调用该服务，实现完整的用户认证流程。用户注册和登录界面如图43所示。
+
+\section{订单历史服务（orderhistoryservice）}
+订单历史服务负责下单后的订单持久化存储，支持历史查询和订单取消功能。采用Go语言编写，Protobuf定义CreateOrder、ListOrders、CancelOrder三个核心接口。订单数据通过JSON序列化后存入SQLite数据库，支持分页查询并按创建时间倒序排列。实现了完整的订单状态管理（PLACED/CANCELLED）。前端"我的订单"页面展示订单列表和状态标签，提供便捷的订单管理体验。订单历史页面如图44所示。
+
+\section{库存服务（inventoryservice）}
+库存服务实现了商品库存的完整管理流程，包括库存查询、下单时预留和失败时释放。采用Go语言编写gRPC服务，通过SQLite存储商品库存数据，每个商品独立一条记录，初始库存9999件。加入购物车时调用GetStock检查库存，不足时直接跳回商品页面提示用户。下单成功调用ReserveStock扣减库存，失败则调用ReleaseStock释放预留。商品页面实时显示库存数量。库存显示界面如图45所示。
+
+\section{评论评分服务（reviewservice）}
+评论评分服务为商品添加了用户评价体系，支持1-5星打分和文字评论。采用Go语言编写，Protobuf定义CreateReview、ListReviews、GetAverageRating接口。SQLite存储评论表（用户ID、商品ID、评分、内容、时间）。前端实现了纯CSS+JS的星级选择器（★/☆点击切换+悬停预览），时间格式化显示。评论评分界面如图46所示。
+
+\section{通知服务（notificationservice）}
+通知服务实现了站内消息推送功能，下单后自动发送通知，用户可查看通知列表。采用Go语言编写，通过SQLite存储通知表并管理已读/未读状态。下单成功后placeOrderHandler自动调用SendNotification发送通知。前端"消息通知"页面展示通知列表和已读标记，提升了用户体验。通知中心界面如图47所示。
+
+\section{优惠券服务（couponservice）}
+优惠券服务实现了完整的优惠码系统，支持优惠码输入、验证和应用。采用Go语言编写，SQLite预置6种优惠券，涵盖百分比折扣、固定金额减免和免邮三种类型。验证通过后将优惠码、类型和折扣值存入Cookie。viewCartHandler读取Cookie计算折后价传给模板，模板显示划线原价、折扣金额和实付价。优惠券使用界面如图48所示。
+
+\section{邮件服务Go重写（emailservice-go）}
+将原Python版本的emailservice完全用Go重写，Proto接口完全兼容。使用Go net/smtp包+TLS直连163 SMTP服务器（smtp.163.com:465），实现HTML格式订单确认邮件的发送。SMTP密码存储在Kubernetes Secret中，运行时通过环境变量注入，避免源码明文存储。邮件内容包含订单号、收货地址、商品清单和物流单号。邮件发送功能界面如图49所示。
+
+\section{推荐服务增强（recommendationservice）}
+将原来的随机推荐算法替换为基于类别的智能推荐。使用Python重写ListRecommendations方法，构建"类别→商品"倒排索引，提取用户购物车商品的类别后推荐同类别其他商品。当推荐商品不足5个时按均匀间隔补齐，保证多样性。Proto接口不变，前端无感知升级。智能推荐界面如图50所示。
+
+\section{中文本地化（i18n）}
+实现了全站中英文切换，不仅包含UI文字翻译，商品数据也支持双语。使用Go语言编写翻译引擎i18n.go，维护60+键值对的EN/ZH映射表。模板通过\texttt{\{\{ T \$.lang "key" \}\}}函数调用翻译。商品数据（products.json）新增name\_zh、desc\_zh、categories\_zh字段。productcatalogservice通过gRPC metadata读取lang参数返回对应语言数据。header右上角添加语言切换器，通过Cookie存储语言偏好。新增10个自定义SVG商品图片，配合双语商品数据。中文本地化界面如图51所示。
+
+\section{微服务开发总结}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/52.png}
+  \caption{微服务开发综合效果展示}
+\end{figure}
+
+通过以上9个方面的开发工作，本组将Online Boutique从一个基础的演示应用扩展为功能较为完备的电商微服务系统。开发过程中积累了丰富的Go语言gRPC服务开发经验、Docker容器化部署经验和Kubernetes集群管理经验。关键技术的应用总结如下：
+
+\begin{itemize}
+    \item \textbf{后端技术}：Go + gRPC + Protobuf + SQLite + bcrypt + SMTP/TLS；
+    \item \textbf{前端技术}：Go html/template + i18n翻译函数 + Cookie状态管理；
+    \item \textbf{部署技术}：Docker多阶段构建（busybox镜像）+ K8s（Deployment/Service/Secret）；
+    \item \textbf{数据管理}：每个服务独立SQLite文件，emptyDir挂载持久化；
+    \item \textbf{安全实践}：K8s Secret管理SMTP密码，bcrypt哈希用户密码。
+\end{itemize}
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  第七章：智能运维Agent（加分项）
+%---------------------------------------------------------------------
+\chapter{智能运维Agent封装（加分项）}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{Agent概述}
+本组设计并实现了一个轻量级的AIOps Agent用于自动智能运维。该Agent支持两种数据源模式：
+\begin{itemize}
+    \item \textbf{离线CSV模式}：读取已采集的监控数据文件，快速回放历史数据，适用于算法验证和调试；
+    \item \textbf{Prometheus实时模式}：实时从Prometheus拉取监控指标，可配合ChaosMesh实现即时告警与自动恢复。
+\end{itemize}
+
+\section{Agent架构设计}
+智能体采用\textbf{生产者-消费者}模型，整体架构包含以下核心模块：
+
+\begin{enumerate}
+    \item \textbf{数据获取模块}（OfflineCSVFetcher / PrometheusFetcher）：按时间步或实时拉取监控数据，输出格式为\{(service, metric): value\}的字典。
+    \item \textbf{异常检测模块}（check\_anomalies）：遍历所有指标，与预设阈值比较，收集所有超出阈值的异常项。
+    \item \textbf{根因分析模块}（root\_cause）：对异常项计算超出比例 = (value - threshold) / threshold，取比例最大的作为根因。
+    \item \textbf{自动恢复模块}（restart\_deployment，可选）：通过kubectl rollout restart命令重启异常服务。
+\end{enumerate}
+
+\section{核心功能实现}
+
+\subsection{多指标异常检测}
+Agent同时监控CPU使用率、内存占用、网络收发速率、请求速率、延迟、错误率等多个指标，支持自定义阈值配置。通过预设阈值字典THRESHOLDS定义每个指标的合理范围，当监测值超出阈值时即判定为异常。
+
+\subsection{根因定位算法}
+当多个指标同时异常时，Agent通过计算超出阈值的比例（(value - threshold) / threshold）来定位最可能的故障根因。这种方法可以消除不同指标量纲差异的影响，公平比较各指标的超限程度，比例最大的指标和服务被判定为最可能的故障原因。
+
+\subsection{核心代码结构}
+\begin{lstlisting}
+class AIOpsAgent:
+    def __init__(self, data_source: str):
+        if data_source == "offline_csv":
+            self.fetcher = OfflineCSVFetcher(OFFLINE_CSV_PATH)
+        elif data_source == "prometheus":
+            self.fetcher = PrometheusFetcher(PROMETHEUS_URL)
+
+    def check_anomalies(self, metrics):
+        anomalies = []
+        for (service, metric), value in metrics.items():
+            threshold = self.thresholds.get(metric)
+            if threshold is not None and value > threshold:
+                anomalies.append((service, metric, value, threshold))
+        return anomalies
+
+    def root_cause(self, anomalies):
+        if not anomalies:
+            return None, None
+        worst = max(anomalies, 
+                    key=lambda x: (x[2] - x[3]) / (x[3] + 1e-8))
+        return worst[0], worst[1]
+
+    def run(self):
+        step = 0
+        while True:
+            metrics = self.fetcher.get_current_metrics()
+            if metrics is None:
+                break
+            anomalies = self.check_anomalies(metrics)
+            if anomalies:
+                svc, met = self.root_cause(anomalies)
+                print(f"[ROOT CAUSE] {svc}.{met}")
+            step += 1
+\end{lstlisting}
+
+\section{使用示例}
+Agent的输出示例：
+\begin{lstlisting}[language={}]
+[ALERT] 时间点 184: 检测到 1 个异常指标
+  - frontend.latency_ms = 205.05 (阈值 200)
+[ROOT CAUSE] 最可能异常的服务和指标: frontend.latency_ms
+\end{lstlisting}
+
+\section{局限性与改进方向}
+当前Agent采用基于阈值的简单异常检测方法，虽然在轻量级场景下实用有效，但与深度学习模型相比存在以下局限：
+\begin{itemize}
+    \item 阈值需要人工设定，缺乏自动适应能力；
+    \item 无法捕捉复杂的时序依赖关系；
+    \item 根因分析仅基于单指标超限比例，未考虑服务间依赖拓扑。
+\end{itemize}
+
+未来可以集成论文复现的OmniAnomaly和GDN模型，替换check\_anomalies方法，调用训练好的深度学习模型输出异常得分，实现更精准的智能运维能力。
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  第八章：分工表
+%---------------------------------------------------------------------
+\chapter{小组成员分工}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{分工概述}
+本组（第24组）共6名成员，每位成员根据大作业的四个阶段及加分项内容进行了合理分工。各成员的具体贡献如下表所示：
+
+\begin{table}[H]
+\centering
+\caption{小组成员分工表}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|l|p{8cm}|}
+\hline
+\textbf{序号} & \textbf{姓名} & \textbf{负责内容} \\
+\hline
+1 & 李玮宁 & 
+论文选择与阅读（OmniAnomaly \& GDN）+ 智能运维Agent封装（加分项）\\
+\hline
+2 & 管湘宇 & 
+Minikube集群搭建 + Docker环境配置 + Online Boutique微服务系统部署与验证 \\
+\hline
+3 & 孙旭哲 & 
+Prometheus监控部署与配置 + ChaosMesh故障注入 + 实验数据采集与整理 \\
+\hline
+4 & 刘颜硕 & 
+Selenium自动化功能测试 + JMeter性能测试 + 测试数据整理与质量验证 \\
+\hline
+5 & 杨棨辰 & 
+OmniAnomaly算法复现 + GDN算法复现 + 实验数据分析与对比评估 \\
+\hline
+6 & 胡介凯程 & 
+微服务开发（7个新服务 + i18n中文本地化 + 推荐服务增强）\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{各成员详细贡献}
+
+\subsection{李玮宁——论文选读与智能运维Agent}
+负责阅读和挑选需要复现的论文，在与小组成员讨论后选择KDD(A)19-OmniAnomaly和AAAI21-GDN两篇论文。认真阅读论文，抓住其算法核心、数据处理等关键要点，为后续复现工作打好基础。同时完成了加分项——封装智能体自动进行智能运维，实现了异常检测和根因分类功能，支持离线CSV和Prometheus实时双数据源。
+
+\subsection{管湘宇——微服务系统部署}
+负责在ARM64架构服务器上搭建Docker环境和Minikube集群。面对隔离网络环境和架构兼容性挑战，利用脚本清洗Dockerfile，将基础镜像重定向至国内高速源并移除平台限制。在专属命名空间下完成了Online Boutique的隔离部署，通过nohup实现端口永久安全托管。
+
+\subsection{孙旭哲——监控与故障注入}
+负责Prometheus监控系统的部署与配置，对接集群与微服务实现核心指标的持续采集。部署ChaosMesh并依次完成Pod Kill、Network Delay、CPU Burn三类典型故障注入实验。将Prometheus导出的原始JSON数据转换为标准CSV格式，制作数据宽表与故障标签表。
+
+\subsection{刘颜硕——自动化测试与数据验证}
+使用Selenium录制并验证从首页浏览到购物车的完整业务路径。使用JMeter对系统进行不同并发规模下的黑盒测试，保存测试结果。在故障实验阶段配合保持稳定的背景流量。参与检查四类数据文件的质量，协助补全正常数据标签、故障Ground Truth和数据集README。
+
+\subsection{杨棨辰——论文算法复现}
+在Mac平台上利用PyTorch MPS后端完成算法复现。对监控数据进行特征交集提取，确定10个共有关键硬件指标。严格遵循无监督学习范式进行数据归一化。实现了OmniAnomaly（基于GRU+VAE）和GDN（基于图注意力网络）两个模型的完整训练与评估，在三类故障场景上进行了全面的性能对比和根因分析验证。
+
+\subsection{胡介凯程——微服务开发}
+在原始Online Boutique基础上完成大规模扩展开发，新增7个微服务（userservice、orderhistoryservice、inventoryservice、reviewservice、notificationservice、couponservice、emailservice-go），以及中文本地化和推荐服务增强。系统从11个微服务扩展到18个，实现了Go+gRPC+SQLite+bcrypt+SMTP的完整技术栈实践。
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  第九章：根据答辩反馈修改大作业
+%---------------------------------------------------------------------
+\chapter{根据答辩反馈修改大作业}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+本章针对大作业答辩中老师提出的三个主要问题，进行逐一分析和修改方案设计。
+
+\section{问题一：数据集规模不足——仅10个特征点，不具备参考意义}
+
+\subsection{问题分析}
+答辩老师指出，本实验最终用于模型训练和评估的特征仅有10个指标（5个服务的CPU速率和内存字节数），数据维度偏低，可能不足以充分反映微服务系统在各种故障场景下的复杂行为模式。仅使用10个特征点进行异常检测，模型的泛化能力和结论的统计显著性存在疑问。
+
+\subsection{修改方案}
+针对数据集规模问题，提出以下改进措施：
+
+\textbf{（1）扩充监控指标维度。}当前仅采集了CPU速率和内存字节数两个指标类型，可进一步扩充至以下维度：
+\begin{itemize}
+    \item 网络指标：网络接收/发送字节速率、网络错误包数、TCP连接数；
+    \item 应用层指标：HTTP请求速率、gRPC调用延迟P50/P95/P99、请求错误率；
+    \item 系统层指标：磁盘I/O速率、文件描述符数、进程上下文切换次数；
+    \item 业务层指标：订单创建速率、购物车操作频率、用户登录次数。
+\end{itemize}
+
+将监控指标从当前的10个扩展到至少30-50个，覆盖更多服务（如adservice、paymentservice、shippingservice、currencyservice等），可大幅提升数据集的丰富性和检测模型的鲁棒性。
+
+\textbf{（2）增加数据采集时长。}当前每组数据仅包含60分钟（361个采样点），建议延长至4-6小时（1440-2160个采样点），以覆盖更多系统状态变化模式和故障演进过程。
+
+\textbf{（3）增加故障场景多样性。}当前仅覆盖3种故障类型（Pod Kill、Network Delay、CPU Burn），建议扩展至更多故障类型：内存压力（Memory Stress）、磁盘I/O延迟（Disk I/O Latency）、DNS故障（DNS Failure）、网络分区（Network Partition）、级联故障（Cascading Failure）等，每种故障在不同服务上重复注入，丰富数据集的场景覆盖。
+
+\textbf{（4）增加实验重复次数。}每组故障实验至少重复3-5次，确保采集到的数据具有统计显著性，避免单次实验的随机波动影响结论可靠性。
+
+\section{问题二：智能运维仅写了Agent，未体现真正的运维能力}
+
+\subsection{问题分析}
+答辩老师指出，本组的智能运维Agent本质上只是一个基于阈值判断的监控告警脚本，并未真正体现"运维"的核心内涵——包括故障预防、故障恢复、容量规划、配置管理等。当前Agent仅实现了异常检测和简单的根因指向，缺乏完整的运维闭环能力。
+
+\subsection{修改方案}
+针对智能运维完整性问题，从以下几个方面进行实质性增强：
+
+\textbf{（1）实现故障自动恢复闭环。}当前Agent的ENABLE\_RECOVERY默认为False，自动恢复功能未实际运行。需要完善以下恢复策略：
+\begin{itemize}
+    \item \textbf{Pod自动重启}：检测到服务异常后，自动执行kubectl rollout restart；
+    \item \textbf{资源自动扩容}：检测到CPU/内存压力时，自动调整Deployment副本数（HPA机制）；
+    \item \textbf{流量自动切换}：检测到某服务实例异常时，自动调整Service的负载均衡策略；
+    \item \textbf{熔断降级}：当依赖服务持续异常时，自动启用熔断机制，返回降级响应。
+\end{itemize}
+
+\textbf{（2）集成深度学习异常检测模型。}将第五章复现的OmniAnomaly和GDN模型集成到Agent中，替换当前简单的阈值判断逻辑。通过加载训练好的模型权重，对实时或离线数据进行滑动窗口推理，输出更精准的异常分数和特征贡献度，实现从"基于规则"到"基于AI"的检测能力升级。
+
+\textbf{（3）增加故障预测能力。}基于GDN模型的图神经网络预测能力，对指标的未来趋势进行预测，在故障实际发生前发出预警，实现从"被动检测"到"主动预防"的转变。
+
+\textbf{（4）实现自动化运维剧本（Runbook）。}为每种常见故障类型编写自动化的处理流程：
+\begin{itemize}
+    \item Pod Kill → 自动重建 + 流量切换 + 告警通知 + 日志归档；
+    \item Network Delay → 自动检测延迟来源 + 调整超时参数 + 通知运维人员；
+    \item CPU Burn → 自动扩容 + 限流 + 资源审计 + 根因分析报告。
+\end{itemize}
+
+\textbf{（5）增加运维报告自动生成。}每次故障事件处理完成后，Agent自动生成包含以下内容的运维分析报告：故障时间线、影响范围评估、检测延迟分析、恢复耗时统计、根因定位结果、改进建议。
+
+\section{问题三：本次项目的创新点拓展}
+
+\subsection{问题分析}
+答辩老师询问除了大作业基本要求外，本组还可以在哪些方面进行创新拓展。虽然本组已经完成了微服务开发（第三档评分标准）和智能运维Agent（加分项一），但在技术创新、方法创新和应用创新方面仍有较大的拓展空间。
+
+\subsection{创新点拓展方案}
+
+\textbf{（1）多模态异常检测融合（方法创新）。}当前分别复现了OmniAnomaly（基于序列重构）和GDN（基于图结构预测）两种方法，二者各有所长。一个重要的创新方向是设计多模态融合检测框架：将两种模型的异常分数通过加权融合或集成学习（如Stacking、Voting）进行综合判定。OmniAnomaly对瞬态突变敏感，GDN对依赖传导敏感——融合后可同时捕获两类故障模式。进一步地，可以引入注意力机制动态调整两个模型的权重，使融合策略自适应于不同的故障场景。
+
+\textbf{（2）跨模态关联分析（方法创新）。}当前仅使用了KPI指标数据，而微服务系统同时产生日志（Log）和调用链（Trace）数据。可以引入日志异常检测模型（如LogRobust、DeepLog）和调用链异常检测模型（如TraceAnomaly），构建KPI-Log-Trace三模态联合异常检测框架。当某一模态检测到异常时，自动关联其他模态进行交叉验证，提高检测准确率并降低误报率。
+
+\textbf{（3）故障传播图构建与分析（应用创新）。}利用GDN模型自动学习到的微服务依赖拓扑图，结合故障注入实验的Ground Truth，构建不同故障类型的传播路径图。分析不同类型故障在微服务拓扑中的传播规律，形成故障传播知识库。该知识库可用于：快速定位根因（沿传播路径反向追溯）、故障影响范围预估（沿传播路径正向预测）、系统脆弱性评估（识别关键节点和瓶颈链路）。
+
+\textbf{（4）自适应的故障注入策略（应用创新）。}将Agent与ChaosMesh深度集成，实现智能化的故障注入：Agent根据当前系统状态和历史故障响应数据，自动决策注入何种类型、何等级别、作用于何目标的故障，替代当前的人工手动注入。该策略可实现：渐进式故障注入（从低强度到高强度）、自适应故障选择（优先注入系统薄弱环节）、安全性保障（检测到系统不稳定时自动中止注入）。
+
+\textbf{（5）微服务韧性评分体系（应用创新）。}基于本组已完成的大量微服务开发和故障注入实验数据，建立一套微服务系统的韧性（Resilience）量化评估体系。从故障恢复时间（MTTR）、故障影响范围、服务降级能力、冗余设计有效性等多个维度，对每个微服务给出韧性评分，形成系统的韧性雷达图，指导架构优化方向。
+
+\textbf{（6）联邦学习框架下的多集群协同异常检测（技术创新）。}在真实生产环境中，不同集群可能运行相同或相似的微服务系统。可以设计联邦学习框架，各集群在本地训练异常检测模型（保护数据隐私），仅上传模型参数到中央服务器进行聚合。这样既能利用多集群的丰富数据提升模型泛化能力，又避免了敏感监控数据的集中传输。
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  第十章：总结与展望
+%---------------------------------------------------------------------
+\chapter{总结与展望}
+\begin{spacing}{1.5}
+\songti\zihao{-4}
+
+\section{工作总结}
+本次大作业围绕Online Boutique微服务系统，完成了从系统部署、监控搭建、故障注入、自动化测试到论文算法复现的完整实验流程，并额外完成了微服务开发和智能运维Agent两项加分项内容。主要成果总结如下：
+
+\begin{enumerate}
+    \item \textbf{系统部署}：在ARM64架构服务器上成功搭建Minikube集群，完成Online Boutique的容器化部署，克服了架构兼容性和网络隔离等挑战。
+    \item \textbf{监控与故障注入}：配置Prometheus实现微服务指标的持续采集，使用ChaosMesh完成Pod Kill、Network Delay、CPU Burn三类故障注入，共产出4组规范化实验数据集。
+    \item \textbf{自动化测试}：使用Selenium和JMeter完成功能测试和性能测试，确保实验过程中系统处于合理的负载状态。
+    \item \textbf{论文复现}：成功复现OmniAnomaly和GDN两种异常检测算法，在三种故障场景上进行性能对比，验证了两种算法在不同故障模式下的适应性差异。
+    \item \textbf{微服务开发}：将系统从11个原始微服务扩展至18个，实现了用户系统、订单管理、库存管理、评论评分、通知推送、优惠券、邮件服务、智能推荐和中文本地化等完整功能。
+    \item \textbf{智能运维Agent}：封装了支持离线/实时双模式的AIOps Agent，实现了多指标异常检测和根因定位功能。
+\end{enumerate}
+
+\section{收获与体会}
+通过本次大作业，小组成员全面实践了微服务系统的部署、测试和维护全流程。在技术层面，掌握了Docker容器化、Kubernetes编排、Prometheus监控、gRPC服务开发等核心技术；在研究层面，深入理解了异常检测算法的原理与实现，学会了如何将学术论文中的方法应用到实际系统中；在工程层面，积累了团队协作、问题定位和系统调试的宝贵经验。
+
+\section{未来展望}
+根据答辩反馈，本组将在以下方面继续完善工作：扩充实验数据集规模和多样性、增强智能运维Agent的实际运维闭环能力、探索多模态异常检测融合和故障传播图分析等创新方向。项目源码已开源至GitHub，供后续研究和学习参考。
+
+\end{spacing}
+
+
+%---------------------------------------------------------------------
+%  结果截图
+%---------------------------------------------------------------------
+\chapter{结果截图}
+\zihao{-4}\songti
+\begin{spacing}{1.5}
+
+\section{微服务开发截图}
+
+% 截图43：用户注册/登录
+用户注册与登录界面如图43所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/43.png}
+  \caption{用户注册/登录功能界面}
+\end{figure}
+
+% 截图44：订单历史
+订单历史查询界面如图44所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/44.png}
+  \caption{订单历史服务——订单列表与状态管理}
+\end{figure}
+
+% 截图45：库存显示
+库存管理界面如图45所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/45.png}
+  \caption{库存服务——商品库存实时显示}
+\end{figure}
+
+% 截图46：评论评分
+评论评分功能界面如图46所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/46.png}
+  \caption{评论评分服务——星级评分与用户评论}
+\end{figure}
+
+% 截图47：通知中心
+通知中心界面如图47所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/47.png}
+  \caption{通知服务——消息通知中心}
+\end{figure}
+
+% 截图48：优惠券
+优惠券功能界面如图48所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/48.png}
+  \caption{优惠券服务——折扣计算与价格展示}
+\end{figure}
+
+% 截图49：邮件服务
+邮件发送功能界面如图49所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/49.png}
+  \caption{邮件服务——HTML订单确认邮件}
+\end{figure}
+
+% 截图50：智能推荐
+智能推荐界面如图50所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/50.png}
+  \caption{推荐服务增强——基于类别的智能推荐}
+\end{figure}
+
+% 截图51：中文本地化
+中文本地化界面如图51所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/51.png}
+  \caption{中文本地化——全站中英文切换}
+\end{figure}
+
+% 截图52：综合效果
+微服务开发综合展示如图52所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/52.png}
+  \caption{微服务开发综合效果展示}
+\end{figure}
+
+\section{系统架构与前端截图}
+
+% 截图53：系统架构图
+系统架构图如图53所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/53.png}
+  \caption{Online Boutique微服务系统架构图}
+\end{figure}
+
+% 截图54：前端首页
+前端首页如图54所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/54.png}
+  \caption{Online Boutique前端首页}
+\end{figure}
+
+% 截图55：商品浏览页
+商品浏览页面如图55所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/55.png}
+  \caption{Online Boutique商品浏览页面}
+\end{figure}
+
+\section{论文复现结果截图}
+
+% 截图56：OmniAnomaly训练收敛
+OmniAnomaly模型训练收敛情况如图56所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/56.png}
+  \caption{OmniAnomaly模型训练收敛情况}
+\end{figure}
+
+% 截图57：OmniAnomaly异常检测性能
+OmniAnomaly模型异常检测性能评估如图57所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/57.png}
+  \caption{OmniAnomaly模型异常检测性能评估}
+\end{figure}
+
+% 截图58：OmniAnomaly故障原因定位
+OmniAnomaly模型故障原因定位如图58所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/58.png}
+  \caption{OmniAnomaly模型故障原因定位——各维度重构误差解构}
+\end{figure}
+
+% 截图59：GDN初始随机依赖
+GDN模型初始随机依赖图如图59所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/59.png}
+  \caption{GDN模型初始随机依赖关系}
+\end{figure}
+
+% 截图60：GDN异常检测性能
+GDN模型异常检测性能评估如图60所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/60.png}
+  \caption{GDN模型异常检测性能评估}
+\end{figure}
+
+% 截图61：GDN自动学习的依赖拓扑
+GDN模型自动学习的微服务指标依赖拓扑图如图61所示：\\
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm]{figure/61.png}
+  \caption{GDN模型自动学习的微服务指标依赖拓扑图}
+\end{figure}
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  核心代码
+%---------------------------------------------------------------------
+\chapter{核心代码与命令}
+\zihao{-4}\songti
+\begin{spacing}{1.5}
+
+\section{Minikube集群与微服务部署命令}
+
+\subsection{集群状态检查}
+\begin{lstlisting}[]
+# 启动Minikube集群
+minikube start
+
+# 检查集群节点状态
+kubectl get nodes
+
+# 检查微服务Pod运行状态
+kubectl get pods -n online-boutique
+
+# 查看Pod详细信息
+kubectl describe pod -n online-boutique <pod-name>
+
+# 查看Pod日志
+kubectl logs -n online-boutique <pod-name>
+\end{lstlisting}
+
+\section{Prometheus监控部署命令}
+
+\subsection{Prometheus安装与配置}
+\begin{lstlisting}[]
+# 添加Prometheus Helm仓库
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+# 安装kube-prometheus-stack
+helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring
+
+# 确认Prometheus Pod正常运行
+kubectl get pods -n prom-test
+
+# 端口转发暴露Prometheus界面
+kubectl port-forward -n prom-test svc/prom-prometheus-server 9090:80 --address 0.0.0.0
+\end{lstlisting}
+
+\subsection{核心PromQL查询语句}
+\begin{lstlisting}[]
+# 服务存活状态
+up
+
+# CPU使用率（5分钟平均）
+rate(container_cpu_usage_seconds_total[5m])
+
+# 指定服务CPU（1分钟平均）
+rate(container_cpu_usage_seconds_total{namespace="online-boutique",pod=~"recommendationservice.*"}[1m])
+
+# 内存使用量
+container_memory_working_set_bytes
+
+# HTTP请求速率
+rate(http_requests_total[5m])
+
+# 响应时间P95
+histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))
+
+# Pod重启次数
+kube_pod_container_status_restarts_total
+
+# 网络接收速率
+rate(container_network_receive_bytes_total[1m])
+\end{lstlisting}
+
+\section{ChaosMesh故障注入命令}
+
+\subsection{ChaosMesh部署}
+\begin{lstlisting}[]
+# 安装ChaosMesh
+helm install chaos-mesh chaos-mesh/chaos-mesh -n chaos-mesh --set dashboard.create=true
+
+# 验证部署状态
+kubectl get pods -n chaos-mesh
+\end{lstlisting}
+
+\subsection{故障注入操作}
+\begin{lstlisting}[]
+# 应用Pod Kill故障
+kubectl apply -f pod-chaos-recommendationservice.yaml
+
+# 查看故障对象状态
+kubectl get podchaos -n chaos-mesh
+
+# 查看故障详情
+kubectl describe podchaos -n chaos-mesh kill-recommendationservice
+
+# 删除故障
+kubectl delete -f pod-chaos-recommendationservice.yaml
+
+# 观察目标Pod变化
+kubectl get pods -n online-boutique -w
+\end{lstlisting}
+
+\subsection{Pod Kill故障YAML配置}
+\begin{lstlisting}[]
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: kill-recommendationservice
+  namespace: chaos-mesh
+spec:
+  action: pod-kill
+  mode: one
+  duration: 60s
+  selector:
+    namespaces:
+      - online-boutique
+    labelSelectors:
+      app: recommendationservice
+\end{lstlisting}
+
+\section{Prometheus数据导出命令}
+
+\subsection{JSON格式数据导出}
+\begin{lstlisting}[]
+# 导出服务存活状态数据
+curl "http://100.97.117.12:9090/api/v1/query_range?query=up&start=2026-06-10T16:00:00Z&end=2026-06-10T17:00:00Z&step=10s" > expdata/json/up.json
+
+# 导出多服务CPU数据
+curl -g "http://100.97.117.12:9090/api/v1/query_range?query=rate(container_cpu_usage_seconds_total{namespace=\"online-boutique\",pod=~\"(frontend|recommendationservice|productcatalogservice|cartservice|checkoutservice).*\"}[1m])&start=2026-06-10T10:10:00Z&end=2026-06-10T10:20:00Z&step=10s" -o expdata/services_cpu_rate_1m.json
+
+# 导出多服务内存数据
+curl -g "http://100.97.117.12:9090/api/v1/query_range?query=container_memory_working_set_bytes{namespace=\"online-boutique\",pod=~\"(frontend|recommendationservice|productcatalogservice|cartservice|checkoutservice).*\"}&start=2026-06-10T10:10:00Z&end=2026-06-10T10:20:00Z&step=10s" -o expdata/services_memory_bytes.json
+\end{lstlisting}
+
+\section{异常检测算法核心代码}
+
+\subsection{OmniAnomaly核心模型}
+\begin{lstlisting}
+import torch
+import torch.nn as nn
+
+class OmniAnomalyCore(nn.Module):
+    def __init__(self, input_dim=10, rnn_hidden_dim=500, z_dim=3):
+        super(OmniAnomalyCore, self).__init__()
+        # 编码器网络
+        self.gru_q = nn.GRU(input_dim, rnn_hidden_dim, batch_first=True)
+        self.hidden2mu = nn.Linear(rnn_hidden_dim, z_dim)
+        self.hidden2logvar = nn.Linear(rnn_hidden_dim, z_dim)
+        # 解码器网络
+        self.gru_p = nn.GRU(z_dim, rnn_hidden_dim, batch_first=True)
+        self.hidden2out = nn.Linear(rnn_hidden_dim, input_dim)
+        
+    def reparameterize(self, mu, logvar):
+        std = torch.exp(0.5 * logvar)
+        eps = torch.randn_like(std)
+        return mu + eps * std
+
+    def forward(self, x):
+        _, h_q = self.gru_q(x)
+        h_q = h_q.squeeze(0)
+        mu = self.hidden2mu(h_q)
+        logvar = self.hidden2logvar(h_q)
+        z = self.reparameterize(mu, logvar)
+        seq_len = x.size(1)
+        z_seq = z.unsqueeze(1).repeat(1, seq_len, 1)
+        out_p, _ = self.gru_p(z_seq)
+        x_recon = self.hidden2out(out_p)
+        return x_recon, mu, logvar
+\end{lstlisting}
+
+\subsection{GDN图结构学习模块}
+\begin{lstlisting}
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class GraphStructureLearning(nn.Module):
+    def __init__(self, num_nodes, embedding_dim, top_k=3):
+        super(GraphStructureLearning, self).__init__()
+        self.node_embedding = nn.Embedding(num_nodes, embedding_dim)
+        self.top_k = top_k
+        
+    def forward(self):
+        embeddings = self.node_embedding.weight
+        normalized_emb = F.normalize(embeddings, p=2, dim=1)
+        similarity_matrix = torch.matmul(normalized_emb, 
+                                         normalized_emb.transpose(0, 1))
+        similarity_matrix.fill_diagonal_(-float('inf'))
+        _, top_k_indices = torch.topk(similarity_matrix, self.top_k, dim=1)
+        adj_matrix = torch.zeros((embeddings.size(0), embeddings.size(0)))
+        adj_matrix = adj_matrix.to(embeddings.device)
+        adj_matrix.scatter_(1, top_k_indices, 1)
+        return adj_matrix, similarity_matrix
+\end{lstlisting}
+
+\section{智能运维Agent核心代码}
+
+\subsection{AIOps Agent主类}
+\begin{lstlisting}
+class AIOpsAgent:
+    def __init__(self, data_source: str):
+        self.data_source = data_source
+        if data_source == "offline_csv":
+            self.fetcher = OfflineCSVFetcher(OFFLINE_CSV_PATH)
+        elif data_source == "prometheus":
+            self.fetcher = PrometheusFetcher(PROMETHEUS_URL)
+
+    def check_anomalies(self, metrics):
+        anomalies = []
+        for (service, metric), value in metrics.items():
+            threshold = self.thresholds.get(metric)
+            if threshold is not None and value > threshold:
+                anomalies.append((service, metric, value, threshold))
+        return anomalies
+
+    def root_cause(self, anomalies):
+        if not anomalies:
+            return None, None
+        worst = max(anomalies, 
+                    key=lambda x: (x[2] - x[3]) / (x[3] + 1e-8))
+        return worst[0], worst[1]
+
+    def run(self):
+        step = 0
+        while True:
+            metrics = self.fetcher.get_current_metrics()
+            if metrics is None:
+                break
+            anomalies = self.check_anomalies(metrics)
+            if anomalies:
+                svc, met = self.root_cause(anomalies)
+                print(f"[ROOT CAUSE] {svc}.{met}")
+            step += 1
+\end{lstlisting}
+
+\section{环境安装与运行命令}
+\begin{lstlisting}[]
+# 创建Python虚拟环境
+conda create -n anomaly_detection_env python=3.9 -y
+conda activate anomaly_detection_env
+
+# 安装数据处理与可视化库
+pip install jupyterlab pandas numpy scikit-learn matplotlib seaborn networkx scipy
+
+# 安装PyTorch（Mac MPS加速）
+pip install torch torchvision torchaudio
+
+# 安装图神经网络库（GDN复现必备）
+pip install torch_geometric
+
+# 安装AIOps Agent依赖
+pip install pandas prometheus-api-client
+
+# 运行智能运维Agent
+python aiops_agent.py
+\end{lstlisting}
+
+\end{spacing}
+
+%---------------------------------------------------------------------
+%  参考文献
+%---------------------------------------------------------------------
+\begin{thebibliography}{99}
+\bibitem{omnianomaly}
+Su Y, Zhao Y, Niu C, et al. Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network[C]. In \textit{Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD)}, 2019: 2828-2837.
+
+\bibitem{gdn}
+Deng A, Hooi B. Graph Neural Network-Based Anomaly Detection in Multivariate Time Series[C]. In \textit{Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)}, 2021, 35(5): 4027-4035.
+
+\bibitem{chaosmesh}
+Chaos Mesh. A Chaos Engineering Platform for Kubernetes[EB/OL]. \url{https://chaos-mesh.org/}, 2026.
+
+\bibitem{prometheus}
+Prometheus. Monitoring System \& Time Series Database[EB/OL]. \url{https://prometheus.io/}, 2026.
+
+\bibitem{onlineboutique}
+Google Cloud Platform. Online Boutique: A Cloud-Native Microservices Demo Application[EB/OL]. \url{https://github.com/GoogleCloudPlatform/microservices-demo}, 2026.
+
+\bibitem{kubernetes}
+Kubernetes. Production-Grade Container Orchestration[EB/OL]. \url{https://kubernetes.io/}, 2026.
+\end{thebibliography}
+
+\end{document}

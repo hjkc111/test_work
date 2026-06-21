@@ -1,0 +1,13 @@
+﻿file,metric_group,status,result_count,total_points,pod_services,usable_for_app_metrics,usable_general
+N003_cpu_rate_1m.json,single_cpu_rate_1m,success,1,1,recommendationservice,True,True
+N003_memory_bytes.json,single_memory_bytes,success,1,61,recommendationservice,True,True
+N003_network_receive_bps.json,single_network_receive_bps,success,0,0,,False,False
+N003_network_transmit_bps.json,single_network_transmit_bps,success,0,0,,False,False
+N003_phase.json,phase,success,0,0,,False,False
+N003_raw_up.json,raw_up,success,15,915,,False,True
+N003_restarts.json,restarts,success,0,0,,False,False
+N003_services_cpu_rate_1m.json,services_cpu_rate_1m,success,5,8,"cartservice,checkoutservice,frontend,productcatalogservice,recommendationservice",True,True
+N003_services_memory_bytes.json,services_memory_bytes,success,5,305,"cartservice,checkoutservice,frontend,productcatalogservice,recommendationservice",True,True
+N003_services_network_receive_bps.json,services_network_receive_bps,success,0,0,,False,False
+N003_services_network_transmit_bps.json,services_network_transmit_bps,success,0,0,,False,False
+N003_up.json,up,success,0,0,,False,False

@@ -1,0 +1,502 @@
+{
+    "products": [
+        {
+            "id": "OLJCESPC7Z",
+            "name": "Sunglasses",
+            "description": "Add a modern touch to your outfits with these sleek aviator sunglasses.",
+            "picture": "/static/img/products/sunglasses.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 19,
+                "nanos": 990000000
+            },
+            "categories": [
+                "accessories"
+            ],
+            "name_zh": "太阳镜",
+            "description_zh": "时尚飞行员款太阳镜，为你的造型增添现代感。",
+            "categories_zh": [
+                "配饰"
+            ],
+            "name_en": "Sunglasses",
+            "description_en": "Add a modern touch to your outfits with these sleek aviator sunglasses.",
+            "categories_en": [
+                "accessories"
+            ]
+        },
+        {
+            "id": "66VCHSJNUP",
+            "name": "Tank Top",
+            "description": "Perfectly cropped cotton tank, with a scooped neckline.",
+            "picture": "/static/img/products/tank-top.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "tops"
+            ],
+            "name_zh": "吊带背心",
+            "description_zh": "完美剪裁的棉质短款背心，圆领设计。",
+            "categories_zh": [
+                "服装",
+                "上装"
+            ],
+            "name_en": "Tank Top",
+            "description_en": "Perfectly cropped cotton tank, with a scooped neckline.",
+            "categories_en": [
+                "clothing",
+                "tops"
+            ]
+        },
+        {
+            "id": "1YMWWN1N4O",
+            "name": "Watch",
+            "description": "This gold-tone stainless steel watch will work with most of your outfits.",
+            "picture": "/static/img/products/watch.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 109,
+                "nanos": 990000000
+            },
+            "categories": [
+                "accessories"
+            ],
+            "name_zh": "手表",
+            "description_zh": "金色不锈钢手表，百搭各种穿搭风格。",
+            "categories_zh": [
+                "配饰"
+            ],
+            "name_en": "Watch",
+            "description_en": "This gold-tone stainless steel watch will work with most of your outfits.",
+            "categories_en": [
+                "accessories"
+            ]
+        },
+        {
+            "id": "L9ECAV7KIM",
+            "name": "Loafers",
+            "description": "A neat addition to your summer wardrobe.",
+            "picture": "/static/img/products/loafers.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 89,
+                "nanos": 990000000
+            },
+            "categories": [
+                "footwear"
+            ],
+            "name_zh": "乐福鞋",
+            "description_zh": "夏季衣橱的精致之选。",
+            "categories_zh": [
+                "鞋类"
+            ],
+            "name_en": "Loafers",
+            "description_en": "A neat addition to your summer wardrobe.",
+            "categories_en": [
+                "footwear"
+            ]
+        },
+        {
+            "id": "2ZYFJ3GM2N",
+            "name": "Hairdryer",
+            "description": "This lightweight hairdryer has 3 heat and speed settings. It's perfect for travel.",
+            "picture": "/static/img/products/hairdryer.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "hair",
+                "beauty"
+            ],
+            "name_zh": "吹风机",
+            "description_zh": "轻量级吹风机，3档温度和风速设置，适合旅行携带。",
+            "categories_zh": [
+                "美发",
+                "美容"
+            ],
+            "name_en": "Hairdryer",
+            "description_en": "This lightweight hairdryer has 3 heat and speed settings. It's perfect for travel.",
+            "categories_en": [
+                "hair",
+                "beauty"
+            ]
+        },
+        {
+            "id": "0PUK6V6EV0",
+            "name": "Candle Holder",
+            "description": "This small but intricate candle holder is an excellent gift.",
+            "picture": "/static/img/products/candle-holder.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 990000000
+            },
+            "categories": [
+                "decor",
+                "home"
+            ],
+            "name_zh": "烛台",
+            "description_zh": "精致小巧的烛台，送礼佳品。",
+            "categories_zh": [
+                "装饰",
+                "家居"
+            ],
+            "name_en": "Candle Holder",
+            "description_en": "This small but intricate candle holder is an excellent gift.",
+            "categories_en": [
+                "decor",
+                "home"
+            ]
+        },
+        {
+            "id": "LS4PSXUNUM",
+            "name": "Salt & Pepper Shakers",
+            "description": "Add some flavor to your kitchen.",
+            "picture": "/static/img/products/salt-and-pepper-shakers.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 18,
+                "nanos": 490000000
+            },
+            "categories": [
+                "kitchen"
+            ],
+            "name_zh": "盐和胡椒瓶",
+            "description_zh": "为你的厨房增添风味。",
+            "categories_zh": [
+                "厨房"
+            ],
+            "name_en": "Salt & Pepper Shakers",
+            "description_en": "Add some flavor to your kitchen.",
+            "categories_en": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "9SIQT8TOJO",
+            "name": "Bamboo Glass Jar",
+            "description": "This bamboo glass jar can hold 57 oz (1.7 l) and is perfect for any kitchen.",
+            "picture": "/static/img/products/bamboo-glass-jar.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 5,
+                "nanos": 490000000
+            },
+            "categories": [
+                "kitchen"
+            ],
+            "name_zh": "竹盖玻璃罐",
+            "description_zh": "容量57盎司(1.7升)的竹盖玻璃罐，厨房必备。",
+            "categories_zh": [
+                "厨房"
+            ],
+            "name_en": "Bamboo Glass Jar",
+            "description_en": "This bamboo glass jar can hold 57 oz (1.7 l) and is perfect for any kitchen.",
+            "categories_en": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "6E92ZMYYFZ",
+            "name": "Mug",
+            "description": "A simple mug with a mustard interior.",
+            "picture": "/static/img/products/mug.jpg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 8,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen"
+            ],
+            "name_zh": "马克杯",
+            "description_zh": "简约马克杯，芥末黄内壁设计。",
+            "categories_zh": [
+                "厨房"
+            ],
+            "name_en": "Mug",
+            "description_en": "A simple mug with a mustard interior.",
+            "categories_en": [
+                "kitchen"
+            ]
+        },
+        {
+            "id": "BACKPACK01",
+            "name": "Backpack",
+            "description": "Durable canvas backpack with padded laptop sleeve. Perfect for work, school, or travel. Multiple compartments for organization.",
+            "picture": "/static/img/products/backpack.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 49,
+                "nanos": 990000000
+            },
+            "categories": [
+                "accessories",
+                "travel"
+            ],
+            "name_zh": "双肩背包",
+            "description_zh": "耐用帆布双肩包，带加厚笔记本电脑隔层。适合工作、上学或旅行，多隔层收纳设计。",
+            "categories_zh": [
+                "配饰",
+                "旅行"
+            ],
+            "name_en": "Backpack",
+            "description_en": "Durable canvas backpack with padded laptop sleeve. Perfect for work, school, or travel. Multiple compartments for organization.",
+            "categories_en": [
+                "accessories",
+                "travel"
+            ]
+        },
+        {
+            "id": "DESKLAMP01",
+            "name": "Desk Lamp",
+            "description": "Adjustable LED desk lamp with 3 brightness levels and warm/cool light modes. USB charging port included.",
+            "picture": "/static/img/products/desk-lamp.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 34,
+                "nanos": 990000000
+            },
+            "categories": [
+                "decor",
+                "home",
+                "electronics"
+            ],
+            "name_zh": "台灯",
+            "description_zh": "可调节LED台灯，3档亮度，冷暖光模式，带USB充电口。",
+            "categories_zh": [
+                "装饰",
+                "家居",
+                "电子"
+            ],
+            "name_en": "Desk Lamp",
+            "description_en": "Adjustable LED desk lamp with 3 brightness levels and warm/cool light modes. USB charging port included.",
+            "categories_en": [
+                "decor",
+                "home",
+                "electronics"
+            ]
+        },
+        {
+            "id": "COFFEEMK01",
+            "name": "Coffee Maker",
+            "description": "12-cup programmable coffee maker with built-in grinder and thermal carafe. Brew strength control and auto-shutoff.",
+            "picture": "/static/img/products/coffee-maker.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 79,
+                "nanos": 990000000
+            },
+            "categories": [
+                "kitchen",
+                "appliances"
+            ],
+            "name_zh": "咖啡机",
+            "description_zh": "12杯容量可编程咖啡机，内置研磨器，保温玻璃壶，浓度可调，自动关机。",
+            "categories_zh": [
+                "厨房",
+                "家电"
+            ],
+            "name_en": "Coffee Maker",
+            "description_en": "12-cup programmable coffee maker with built-in grinder and thermal carafe. Brew strength control and auto-shutoff.",
+            "categories_en": [
+                "kitchen",
+                "appliances"
+            ]
+        },
+        {
+            "id": "PLANTPOT01",
+            "name": "Plant Pot",
+            "description": "Modern ceramic plant pot with drainage hole and matching saucer. Available in matte finish. Perfect for indoor plants.",
+            "picture": "/static/img/products/plant-pot.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 15,
+                "nanos": 990000000
+            },
+            "categories": [
+                "decor",
+                "home",
+                "garden"
+            ],
+            "name_zh": "花盆",
+            "description_zh": "现代陶瓷花盆，带排水孔和配套托盘，哑光质感，适合室内植物。",
+            "categories_zh": [
+                "装饰",
+                "家居",
+                "园艺"
+            ],
+            "name_en": "Plant Pot",
+            "description_en": "Modern ceramic plant pot with drainage hole and matching saucer. Available in matte finish. Perfect for indoor plants.",
+            "categories_en": [
+                "decor",
+                "home",
+                "garden"
+            ]
+        },
+        {
+            "id": "NOTEBOOK01",
+            "name": "Notebook Set",
+            "description": "Set of 3 hardcover notebooks with 200 pages each. Premium acid-free paper, lay-flat binding. Great for journaling and sketching.",
+            "picture": "/static/img/products/notebook-set.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 12,
+                "nanos": 990000000
+            },
+            "categories": [
+                "stationery",
+                "office"
+            ],
+            "name_zh": "笔记本套装",
+            "description_zh": "3本精装笔记本套装，每本200页，优质无酸纸，可平摊装订，适合日记和素描。",
+            "categories_zh": [
+                "文具",
+                "办公"
+            ],
+            "name_en": "Notebook Set",
+            "description_en": "Set of 3 hardcover notebooks with 200 pages each. Premium acid-free paper, lay-flat binding. Great for journaling and sketching.",
+            "categories_en": [
+                "stationery",
+                "office"
+            ]
+        },
+        {
+            "id": "SNEAKER01",
+            "name": "Sneakers",
+            "description": "Lightweight running sneakers with memory foam insoles and breathable mesh upper. Available in multiple colors.",
+            "picture": "/static/img/products/sneakers.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 69,
+                "nanos": 990000000
+            },
+            "categories": [
+                "footwear",
+                "clothing"
+            ],
+            "name_zh": "运动鞋",
+            "description_zh": "轻便跑步运动鞋，记忆棉鞋垫，透气网面鞋面，多色可选。",
+            "categories_zh": [
+                "鞋类",
+                "服装"
+            ],
+            "name_en": "Sneakers",
+            "description_en": "Lightweight running sneakers with memory foam insoles and breathable mesh upper. Available in multiple colors.",
+            "categories_en": [
+                "footwear",
+                "clothing"
+            ]
+        },
+        {
+            "id": "SPEAKER01",
+            "name": "Bluetooth Speaker",
+            "description": "Portable waterproof Bluetooth speaker with 360° sound, 12-hour battery life, and built-in microphone for calls.",
+            "picture": "/static/img/products/bluetooth-speaker.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 39,
+                "nanos": 990000000
+            },
+            "categories": [
+                "electronics",
+                "accessories"
+            ],
+            "name_zh": "蓝牙音箱",
+            "description_zh": "便携防水蓝牙音箱，360°环绕音效，12小时续航，内置麦克风支持通话。",
+            "categories_zh": [
+                "电子",
+                "配饰"
+            ],
+            "name_en": "Bluetooth Speaker",
+            "description_en": "Portable waterproof Bluetooth speaker with 360° sound, 12-hour battery life, and built-in microphone for calls.",
+            "categories_en": [
+                "electronics",
+                "accessories"
+            ]
+        },
+        {
+            "id": "HOODIE01",
+            "name": "Hoodie",
+            "description": "Cozy fleece-lined hoodie with kangaroo pocket and adjustable drawstring hood. Pre-shrunk cotton blend.",
+            "picture": "/static/img/products/hoodie.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 45,
+                "nanos": 990000000
+            },
+            "categories": [
+                "clothing",
+                "tops"
+            ],
+            "name_zh": "连帽卫衣",
+            "description_zh": "舒适抓绒内里连帽卫衣，袋鼠口袋，可调节抽绳帽，防缩水棉混纺面料。",
+            "categories_zh": [
+                "服装",
+                "上装"
+            ],
+            "name_en": "Hoodie",
+            "description_en": "Cozy fleece-lined hoodie with kangaroo pocket and adjustable drawstring hood. Pre-shrunk cotton blend.",
+            "categories_en": [
+                "clothing",
+                "tops"
+            ]
+        },
+        {
+            "id": "WALLET01",
+            "name": "Wallet",
+            "description": "Genuine leather bifold wallet with RFID blocking technology. Features 6 card slots, ID window, and bill compartment.",
+            "picture": "/static/img/products/wallet.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 29,
+                "nanos": 990000000
+            },
+            "categories": [
+                "accessories"
+            ],
+            "name_zh": "钱包",
+            "description_zh": "真皮双折钱包，RFID防盗刷技术，6个卡位、身份证窗口和纸币夹层。",
+            "categories_zh": [
+                "配饰"
+            ],
+            "name_en": "Wallet",
+            "description_en": "Genuine leather bifold wallet with RFID blocking technology. Features 6 card slots, ID window, and bill compartment.",
+            "categories_en": [
+                "accessories"
+            ]
+        },
+        {
+            "id": "PILLOW01",
+            "name": "Throw Pillow",
+            "description": "Soft decorative throw pillow with removable cotton cover. Hypoallergenic polyester fill. Machine washable.",
+            "picture": "/static/img/products/throw-pillow.svg",
+            "priceUsd": {
+                "currencyCode": "USD",
+                "units": 24,
+                "nanos": 990000000
+            },
+            "categories": [
+                "decor",
+                "home"
+            ],
+            "name_zh": "抱枕",
+            "description_zh": "柔软装饰抱枕，可拆卸棉质外套，防过敏聚酯填充，可机洗。",
+            "categories_zh": [
+                "装饰",
+                "家居"
+            ],
+            "name_en": "Throw Pillow",
+            "description_en": "Soft decorative throw pillow with removable cotton cover. Hypoallergenic polyester fill. Machine washable.",
+            "categories_en": [
+                "decor",
+                "home"
+            ]
+        }
+    ]
+}

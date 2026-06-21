@@ -1,0 +1,52 @@
+.DS_Store
+.eclipse.buildship.core.prefs
+.gradle/
+.idea/
+.kubernetes-manifests-*/
+.project
+.skaffold-*.yaml
+.terraform.lock.hcl
+.terraform/*
+.venv/
+.vs/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.pyc
+*.swp
+*.tfstate*
+*.tfvars
+*~
+bin/
+build/
+Dockerfile.pip
+node_modules/
+obj/
+pkg/
+release/wi-kubernetes-manifests.yaml
+vendor/
+
+# Compiled Go binaries (each ~20MB)
+src/couponservice/couponservice
+src/inventoryservice/inventoryservice
+src/reviewservice/reviewservice
+src/notificationservice/notificationservice
+src/orderhistoryservice/orderhistoryservice
+src/userservice/userservice
+src/emailservice-go/emailservice-go
+src/frontend/frontend
+src/productcatalogservice/productcatalogservice
+
+# Generated protobuf code
+protos/genproto/
+src/*/genproto/
+
+# Sensitive / environment
+src/emailservice-go/ca-certificates.crt
+.env
+
+# IDE/OS
+.DS_Store
+.vscode/
+.idea/

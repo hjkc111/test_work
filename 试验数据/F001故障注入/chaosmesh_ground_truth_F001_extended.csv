@@ -1,0 +1,2 @@
+﻿Fault ID,Fault Type,ChaosMesh Kind,ChaosMesh Action,Target Namespace,Target Object,Start Time,End Time,Start Timestamp,End Timestamp,Label,Source,Remark
+F001,Pod Kill,PodChaos,pod-kill,online-boutique,recommendationservice,2026-06-10T08:32:50Z,2026-06-10T08:38:50Z,1781080370,1781080730,1,inferred_from_prometheus_pod_switch_and_project_record,F001 pod-kill fault window; replace with exact date -u apply/delete time if available.

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orderhistoryservice
+  labels:
+    app: orderhistoryservice
+spec:
+  selector:
+    matchLabels:
+      app: orderhistoryservice
+  template:
+    metadata:
+      labels:
+        app: orderhistoryservice
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: server
+        image: online-boutique/orderhistoryservice:arm64
+        ports:
+        - name: grpc
+          containerPort: 50053
+        env:
+        - name: PORT
+          value: "50053"
+        - name: DB_PATH
+          value: "/data/orders.db"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orderhistoryservice
+  labels:
+    app: orderhistoryservice
+spec:
+  type: ClusterIP
+  selector:
+    app: orderhistoryservice
+  ports:
+  - name: grpc
+    port: 50053
+    targetPort: 50053

@@ -1,0 +1,14 @@
+﻿item,value
+uploaded_metric_start,2026-06-10T10:22:00Z
+uploaded_metric_end,2026-06-10T10:32:00Z
+times_env_fault_start,2026-06-10T10:22:00Z
+times_env_fault_end,2026-06-10T10:32:00Z
+time_mismatch,False
+augmented_dataset_start,2026-06-10T10:12:00Z
+augmented_dataset_end,2026-06-10T11:12:00Z
+rows,361
+columns,46
+metric_columns,45
+nan_cells,0
+label_0_rows,300
+label_1_rows,61

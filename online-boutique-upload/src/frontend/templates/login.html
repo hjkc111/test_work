@@ -1,0 +1,28 @@
+<!-- Login page template for Online Boutique -->
+{{ define "login" }}
+{{ template "header" . }}
+<main role="main">
+    <div class="py-5">
+        <div class="container bg-light py-3 px-lg-5 py-lg-5">
+            <h2>{{ T $.lang "login" }}</h2>
+            <hr/>
+            {{ if .error }}
+            <div class="alert alert-danger" role="alert">{{ .error }}</div>
+            {{ end }}
+            <form method="POST" action="{{ $.baseUrl }}/login">
+                <div class="form-group">
+                    <label for="email">{{ T $.lang "email" }}</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">{{ T $.lang "password" }}</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="{{ T $.lang "password" }}" required>
+                </div>
+                <button type="submit" class="btn btn-primary">{{ T $.lang "login_btn" }}</button>
+                <a href="{{ $.baseUrl }}/register" class="btn btn-link">{{ T $.lang "no_account" }}</a>
+            </form>
+        </div>
+    </div>
+</main>
+{{ template "footer" . }}
+{{ end }}

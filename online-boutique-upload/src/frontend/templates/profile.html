@@ -1,0 +1,16 @@
+{{ define "profile" }}
+{{ template "header" . }}
+<main role="main">
+<div class="py-5"><div class="container bg-light py-3 px-lg-5 py-lg-5">
+<h2>{{ T $.lang "profile" }}</h2><hr/>
+<div class="row"><div class="col-md-6"><table class="table">
+<tr><th>{{ T $.lang "user_id" }}</th><td>{{ .profile.UserId }}</td></tr>
+<tr><th>{{ T $.lang "username" }}</th><td>{{ .profile.Username }}</td></tr>
+<tr><th>{{ T $.lang "email" }}</th><td>{{ .profile.Email }}</td></tr>
+<tr><th>{{ T $.lang "total_orders" }}</th><td>{{ .profile.OrderCount }}</td></tr>
+<tr><th>{{ T $.lang "member_since" }}</th><td>{{ .profile.CreatedAt }}</td></tr>
+</table></div></div>
+<a href="{{ $.baseUrl }}/orders" class="btn btn-primary">{{ T $.lang "orders" }}</a>
+<a href="{{ $.baseUrl }}/" class="btn btn-link">{{ T $.lang "back_shopping" }}</a>
+</div></div></main>
+{{ template "footer" . }}{{ end }}

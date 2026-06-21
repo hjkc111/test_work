@@ -1,0 +1,14 @@
+FROM python:3.14-alpine AS base
+FROM base AS builder
+RUN apk add --no-cache gcc musl-dev
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+FROM base
+RUN addgroup -S recommend && adduser -S recommend -G recommend
+COPY --from=builder /usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages
+COPY . .
+USER recommend
+EXPOSE 8080
+ENV PORT=8080
+ENTRYPOINT ["python", "recommendation_server.py"]
